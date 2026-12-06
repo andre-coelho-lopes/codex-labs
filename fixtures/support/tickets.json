@@ -1,0 +1,24 @@
+[
+  {
+    "id": "LAB-104",
+    "title": "Frete no pedido com TREINO30",
+    "summary": "Cliente viu R$ 10,00 de frete ao usar TREINO30 no Kit Completo e quer entender o total do pedido.",
+    "orderId": "00000000-0000-4000-8000-000000000104",
+    "checkpoint": "04",
+    "tags": ["checkout", "cupom", "frete"]
+  },
+  {
+    "id": "LAB-105",
+    "title": "Quantidade inválida na criação de um pedido",
+    "summary": "Durante uma simulação, a pessoa responsável pela integração enviou quantidade zero no Kit Clássico.",
+    "checkpoint": "05",
+    "tags": ["checkout", "validação"]
+  },
+  {
+    "id": "LAB-106",
+    "title": "Indisponibilidade ao finalizar pedido",
+    "summary": "O catálogo aparece, mas a finalização responde que o serviço está indisponível.",
+    "checkpoint": "06",
+    "tags": ["checkout", "diagnóstico", "serviço"]
+  }
+]

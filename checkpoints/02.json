@@ -1,0 +1,10 @@
+{
+  "label": "Instruções por diretório",
+  "changes": [
+    {
+      "file": "apps/api/src/server.ts",
+      "before": "sendJson(response, status, { error: { code, message } })",
+      "after": "sendJson(response, status, { code, message })"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "label": "Validação e hook",
+  "changes": [
+    {
+      "file": "apps/api/src/validation.ts",
+      "before": " || !Number.isInteger(quantity) || quantity < 1",
+      "after": " || quantity < 0"
+    }
+  ]
+}

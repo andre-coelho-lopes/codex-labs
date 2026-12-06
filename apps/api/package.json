@@ -1,0 +1,5 @@
+{
+  "name": "@codex-labs/api",
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,10 @@
+{
+  "label": "Revisão de regra de frete",
+  "changes": [
+    {
+      "file": "packages/checkout/src/order.ts",
+      "before": "const shippingCents = discountedSubtotal >= 10000 ? 0 : 1000",
+      "after": "const shippingCents = subtotalCents >= 10000 ? 0 : 1000"
+    }
+  ]
+}
