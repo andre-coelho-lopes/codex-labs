@@ -1,0 +1,23 @@
+[REGISTRO EXP-12] Ao trocar de turno, a pessoa que encerra a operação confere a lista de etiquetas impressas na última hora. Anote na ficha da estação os números das etiquetas que ficaram reservadas para reimpressão. A equipe seguinte confere a quantidade registrada antes de usar a gaveta de insumos.
+
+[REGISTRO EXP-19] O balcão de expedição atende solicitações de caixas vazias depois da conferência do inventário. O inventário da manhã lista caixas abertas e fechadas em linhas distintas. Uma caixa usada na demonstração fica no balcão de treinamento até a conclusão da contagem.
+
+[REGISTRO EXP-25] Use a ficha azul para registrar devoluções internas de material de embalagem. A ficha acompanha a caixa desde a bancada até a prateleira de triagem. Quando o lote for dividido, registre a nova quantidade junto ao lote original.
+
+[REGISTRO EXP-31] O caderno de turno recebe o nome da estação, o número da mesa e o horário de abertura. Para uma operação curta em mesa compartilhada, acrescente o nome de quem encerra o uso. O relógio de referência fica na parede próxima ao quadro de avisos.
+
+[REGISTRO EXP-38] Para a coleta piloto Ipê, a janela vai de 10h10 a 10h40. O código de retirada é IPE-SUL-432. Verifique se o lacre amarelo está intacto e se o motorista consta no registro dessa coleta.
+
+[REGISTRO EXP-44] O cartão cinza identifica caixas aguardando inspeção. Ao receber uma caixa com o cartão, carimbe o horário de entrada e a posição em que ela ficará durante a análise. O carimbo de conclusão fica no verso do cartão.
+
+[REGISTRO EXP-46] O relatório de fechamento inclui ocorrências de etiqueta danificada e de material fora da caixa. Quando mais de uma ocorrência envolver o mesmo pacote, use linhas distintas com o mesmo identificador. A pessoa de plantão confere a paginação antes de arquivar.
+
+[REGISTRO EXP-51] Para transferir materiais entre mesas, conte o conteúdo na presença de quem recebe. Registre o total por tipo de item antes de assinar. Em caso de diferença, mantenha a ficha de transferência na bandeja de pendências até a recontagem.
+
+[REGISTRO EXP-55] A rota de treinamento Sabiá usa a faixa 13h30 a 14h00. Na simulação, o código SAB-LESTE-120 consta na ficha de saída. A condição de liberação é a presença de dois carimbos de inspeção na ficha de saída.
+
+[REGISTRO EXP-58] Na conferência de estoque, agrupe fitas, envelopes e suportes por prateleira. Use a coluna de perdas para identificar material que deixou de estar disponível. A conferência da semana registra o saldo por prateleira e a data da contagem.
+
+[REGISTRO EXP-61] O registro de movimentação tem três campos mínimos. Preencha a origem, o destino e o nome da pessoa que recebeu a caixa. Transfira cada ficha ao classificador do turno após concluir a movimentação física.
+
+[REGISTRO EXP-63] A equipe de qualidade guarda as fotos de referência por tipo de embalagem. Quando um projeto criar um padrão visual próprio, inclua o nome do projeto no arquivo. Cada foto de exemplo deve mostrar os pontos de fechamento da caixa.

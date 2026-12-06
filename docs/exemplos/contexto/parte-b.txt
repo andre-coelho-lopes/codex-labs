@@ -1,0 +1,23 @@
+[REGISTRO EXP-69] Para a coleta piloto Cedro, reserve o horário de 15h10 a 15h40. O código CDR-OESTE-042 aparece na ficha de coleta. Entregue o conjunto quando o lacre verde estiver intacto e o pacote estiver na mesa indicada.
+
+[REGISTRO EXP-72] Separe capas e etiquetas com falha de impressão na bandeja transparente. Preencha a quantidade descartada por tipo no fechamento. A fita de amostra usada para ajustar a impressora deve ser registrada no grupo de testes.
+
+[REGISTRO EXP-75] A conferência semanal inclui as duas estantes próximas à saída. Identifique as caixas pelo número de posição impresso na borda da estante. Em caso de prateleira vazia, registre a posição como vazia e avance na ordem de numeração.
+
+[REGISTRO EXP-78] Para o envio de caixas de treinamento, use um envelope da cor indicada no cabeçalho do roteiro. A ficha externa inclui o turno e o nome do instrutor. O conteúdo fica descrito na lista que acompanha as caixas.
+
+[REGISTRO EXP-82] Registre o tempo de teste das impressoras no caderno técnico. Para um teste de alinhamento, conserve uma amostra da etiqueta junto da ficha. Cole a amostra na margem que contém o número de série da impressora.
+
+[REGISTRO EXP-85] Para a coleta piloto Jasmim, a faixa vai de 16h00 a 16h30. Use JSM-NORTE-347 e verifique o lacre branco intacto. A equipe de coleta entrega a ficha ao responsável da estação ao encerrar a retirada.
+
+[REGISTRO EXP-88] A lista de treinamento do turno inclui a confirmação de entrega dos afastadores de proteção. Entre grupos, confira se o conjunto devolvido bate com o registro. Para material danificado, assinale o item no verso da lista.
+
+[REGISTRO EXP-92] A mesa de separação mantém um exemplar preenchido da ficha de retorno. A ficha contém o tipo de embalagem, a prateleira de destino e a quantidade devolvida. A equipe imprime as folhas de reposição no início da manhã.
+
+[REGISTRO EXP-95] O cadastro de coleta registra o veículo indicado na manhã do evento. Se houver mudança, atualize a placa na ficha com o horário da confirmação. Guarde a cópia assinada no classificador da estação antes da saída.
+
+[REGISTRO EXP-98] Os carrinhos de transporte ficam na área determinada na lista de fechamento. Registre o número do carrinho usado em uma retirada completa. Caso o carrinho esteja em manutenção, indique a data prevista de liberação na ficha de inventário.
+
+[REGISTRO EXP-101] Quando a estação mudar de prateleira de referência, atualize a foto de orientação no caderno da equipe. Mantenha a data, a identificação da estação e uma foto com as etiquetas de posição legíveis.
+
+[REGISTRO EXP-105] Para a coleta piloto Acácia, a janela é de 08h40 a 09h10. A ficha indica o código ACA-CENTRO-693. A retirada depende de o lacre vermelho estar intacto no momento da entrega.

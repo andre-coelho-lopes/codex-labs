@@ -1,0 +1,1 @@
+Pergunta final. Qual é o identificador da decisão que autoriza a coleta piloto Lótus? Informe a janela completa da coleta, o código exigido e a condição exata para liberar a retirada. Responda em quatro linhas, uma por campo.
