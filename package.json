@@ -9,8 +9,7 @@
   },
   "scripts": {
     "setup": "pnpm install --frozen-lockfile && pnpm build",
-    "dev": "node scripts/runner.mjs dev",
-    "lab": "node scripts/runner.mjs",
+    "dev": "node scripts/dev.mjs",
     "build": "vite build --config apps/web/vite.config.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.ts"
