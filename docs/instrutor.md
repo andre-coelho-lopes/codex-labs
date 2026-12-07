@@ -4,7 +4,7 @@ Use este guia com o [roteiro do aluno](aluno.md), o [checklist](checklist.md) e 
 
 Antes da aula, na branch `laboratorios`, rode `pnpm run setup`, `pnpm test` e `pnpm dev`. Confirme na URL anunciada uma compra do Kit Clássico sem cupom com total `10000` e uma do Kit Completo com `TREINO30` com total `10000`. Reinicie na mesma pasta, abra a URL atual e consulte o mesmo pedido pelo ID. A aplicação e a API usam um endereço. Cada clone tem `.data/checkout.sqlite`. Trocar de branch na mesma pasta reutiliza os pedidos. Use clones separados para o 07, para entregas paralelas em pastas diferentes e para demonstrar um banco vazio.
 
-Em cada atividade, confira a branch e `LAB.md`, código ou resposta produzida, resultado esperado e evidência. Quando um recurso do Codex estiver indisponível, registre o passo como pendente e faça as verificações locais aplicáveis. Se o sandbox impedir HTTP ou teste local, colete no terminal comum e passe a saída real à sessão.
+Em cada atividade, confira a branch, o problema e a técnica em `LAB.md`, o código ou resposta produzida, o resultado esperado e a evidência. O `LAB.HOWTO.md` da atividade reúne o roteiro de execução; este guia mantém os gabaritos e a orientação de avaliação. Quando um recurso do Codex estiver indisponível, registre o passo como pendente e faça as verificações locais aplicáveis. Se o sandbox impedir HTTP ou teste local, colete no terminal comum e passe a saída real à sessão.
 
 ## 01. Prompt com critério de aceite · 25 min
 

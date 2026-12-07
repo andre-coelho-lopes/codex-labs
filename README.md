@@ -18,7 +18,7 @@ Tenha acesso ao repositório privado e ao npm. Use Node.js 24, pnpm 11.25 ou sup
 
 2. Copie o endereço depois de `Checkout:` e cole no navegador. A porta pode mudar. No mesmo endereço, `/api/health` responde à verificação da API. Mantenha o servidor rodando.
 
-3. Leia `LAB.md` na raiz da branch. Use o **terminal 2** para HTTP e testes e o **terminal 3** para abrir o Codex na mesma pasta.
+3. Leia `LAB.md` na raiz da branch para entender o problema, a técnica e o resultado esperado. O `LAB.HOWTO.md` da mesma branch contém o passo a passo e os comandos. Use o **terminal 2** para HTTP e testes e o **terminal 3** para abrir o Codex na mesma pasta.
 
    ```bash
    codex --sandbox workspace-write
@@ -30,7 +30,7 @@ Antes de trocar de laboratório, pare o servidor e confira `git status --short`.
 
 ## Material da aula
 
-- [Guia do aluno](docs/aluno.md) com a sequência, exemplos e critérios de aceite.
+- [Guia do aluno](docs/aluno.md) com a preparação comum e os links para o enunciado e o roteiro de cada atividade.
 - [Guia do instrutor](docs/instrutor.md) com gabaritos e roteiro de avaliação.
 - [Checklist de preparo e triagem](docs/checklist.md).
 - [Apresentação Engenharia com Agentes](https://docs.google.com/presentation/d/1nf5k-P-q9xaWqAPpITQBeQmw8VfdQ2t8TVl_fT9kwkY).
