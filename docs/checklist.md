@@ -3,6 +3,7 @@
 ## Antes
 
 - Confirme acesso ao repositório, ao npm e à sessão do Codex. Confira `node -v`, `pnpm -v`, `codex --version` e `codex login status`. Veja a cota em `/status`.
+- Se já havia pedidos no checkout antigo, [recupere o banco anterior](aluno.md#recuperar-pedidos-de-uma-versão-anterior) antes de iniciar a versão atualizada.
 - Na branch `laboratorios`, rode `pnpm run setup`, `pnpm test` e `pnpm dev`. Abra a URL depois de `Checkout:`. Finalize um Kit Clássico sem cupom e confira frete zero e total de R$ 100,00. Pare com `Ctrl+C`.
 - Use um terminal para servidor, outro para verificações e outro para o Codex, todos no clone de trabalho. Confira `git branch --show-current` e leia `LAB.md`. [Preparação do aluno](aluno.md#preparação-comum)
 
@@ -13,6 +14,7 @@
 | Há mudanças e você precisa trocar de atividade | Confira `git status --short`. Preserve o trabalho em commit local ou abra outro clone. Para rodar em paralelo, use uma pasta por branch. |
 | O navegador ficou desconectado após reiniciar | Copie a URL da linha `Checkout:` mais recente. Os pedidos ficam em `.data/checkout.sqlite` no clone. |
 | A TUI pedir confiança | Confira o caminho do clone. No 05, revise o evento, o comando e o script em `/hooks` antes de aprovar o hook da branch. |
+| O MCP do 04 estiver ausente | Confira `.codex/config.toml` e `scripts/support-mcp.mjs`. Confie só no clone revisado, reabra o Codex na raiz e confira `/mcp`. |
 | Teste ou `curl` der `EPERM` no sandbox | Faça a coleta no terminal de verificação. Leve ao Codex o status e a saída observados. |
 | Um recurso opcional ou a cota estiver indisponível | Prossiga com as verificações locais. Registre a etapa interativa que ficou pendente. |
 

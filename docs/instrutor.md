@@ -104,6 +104,8 @@ Use dois clones de `lab/07` e mantenha modelo, esforço, integrações e briefin
 
 A implementação pode derivar `itemCount` com `order.items.reduce((sum, item) => sum + item.quantity, 0)` ao responder com o pedido. Remova `itemCount` da resposta nova apenas para comparar seu conteúdo com o original. Confira `itemCount: 5`, todos os outros campos iguais e o 404 original. O POST continua compatível. A comparação usa o mesmo aceite em ambos os clones.
 
+Depois do aceite HTTP, confira `tests/api.test.ts` e `tests/dev.test.ts`. As asserções anteriores comparam o GET inteiro com o pedido do POST. Separe `itemCount` da resposta do GET, valide a soma para a entrada de cada teste e compare os demais campos com o POST. Preserve as verificações de status e rode `pnpm test` novamente nos dois fluxos.
+
 | Medida | O que anotar em cada fluxo |
 | --- | --- |
 | Tempo | Do primeiro enunciado ao primeiro aceite HTTP, incluindo a preparação da spec no fluxo SDD. |

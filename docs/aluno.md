@@ -75,6 +75,52 @@ Faça `lab_get /api/health` para conferir o serviço. A resposta esperada é HTT
 
 No terminal 3, use `codex --sandbox workspace-write` para editar nesta pasta ou `codex --sandbox read-only --ask-for-approval never` para leitura. Abra uma sessão nova por atividade. Se o Codex pedir confiança na pasta, confira o clone e revise a configuração pertinente. Se teste ou requisição local encontrar `EPERM` dentro do sandbox, faça a verificação no terminal 2 e leve ao Codex o resultado real. As falhas iniciais de alguns exercícios são intencionais. [Sandbox e permissões](https://learn.chatgpt.com/docs/sandboxing)
 
+### Recuperar pedidos de uma versão anterior
+
+1. Pare os serviços desse clone com `Ctrl+C`, guarde um ID de pedido anterior e escolha **um** banco. O checkout antigo em modo de desenvolvimento usava `.labs/dev/checkout.sqlite` por padrão. Uma execução de exercício informava o caminho do seu banco na saída do terminal.
+2. Com suas alterações preservadas, atualize a branch de base na raiz do clone. Faça a cópia **antes de iniciar o checkout atualizado pela primeira vez**.
+
+   ```bash
+   git switch laboratorios && git pull --ff-only
+   ```
+
+3. Na mesma pasta, rode o bloco com Node.js 24 e informe o caminho do banco escolhido. A origem é aberta em leitura. A cópia só entra em `.data/checkout.sqlite` depois do backup completo. Se o destino já existir, preserve-o e use um clone separado para recuperar os pedidos antigos. [Backup com SQLite no Node.js](https://nodejs.org/download/release/latest-v24.x/docs/api/sqlite.html)
+
+   ```bash
+   printf 'Caminho do SQLite anterior: '
+   IFS= read -r LAB_OLD_DB
+   node --input-type=module - "$LAB_OLD_DB" <<'JS'
+   import { existsSync, linkSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+   import { backup, DatabaseSync } from "node:sqlite";
+
+   const source = process.argv[2];
+   const target = ".data/checkout.sqlite";
+   if (!source || !existsSync(source)) throw new Error("Banco de origem não encontrado.");
+   if (existsSync(target)) throw new Error("O destino já existe. Use outro clone.");
+
+   mkdirSync(".data", { recursive: true });
+   const db = new DatabaseSync(source, { readOnly: true });
+   const temporary = mkdtempSync(".data/import-");
+   const backupPath = temporary + "/checkout.sqlite";
+   try {
+     await backup(db, backupPath);
+     linkSync(backupPath, target);
+     console.log("Cópia salva em " + target);
+   } finally {
+     db.close();
+     rmSync(temporary, { recursive: true });
+   }
+   JS
+   ```
+
+4. Inicie com `pnpm dev`. No terminal 2, atualize a URL com `lab_url` e consulte o pedido que você guardou. Confira HTTP 200, o mesmo ID e os valores do pedido.
+
+   ```bash
+   printf 'ID do pedido anterior: '
+   IFS= read -r LAB_ORDER_ID
+   lab_get "/api/orders/$LAB_ORDER_ID"
+   ```
+
 ### Pedidos de referência
 
 | Produto | `productId` | Preço unitário em centavos |
@@ -108,7 +154,7 @@ Corrija o frete. Até 9999 centavos de subtotal líquido, cobre 1000 de frete. A
 
 ### Entre os laboratórios 01 e 02. RTK e Ponytail
 
-A instalação é opcional. Faça uma vez no perfil de aula e reaproveite nas branches seguintes. Para RTK com Homebrew, use os comandos abaixo. Em outro ambiente, siga a alternativa indicada pelo projeto. `rtk init --global --codex` afeta a configuração e o hook do seu perfil do Codex. [Instalação do RTK](https://github.com/rtk-ai/rtk/blob/develop/docs/guide/getting-started/installation.md) · [RTK no Codex](https://github.com/rtk-ai/rtk/blob/develop/docs/guide/getting-started/supported-agents.md#codex-cli)
+A instalação é opcional. Faça uma vez no perfil de aula e reaproveite nas branches seguintes. Para RTK com Homebrew, use os comandos abaixo. Em outro ambiente, siga a alternativa indicada pelo projeto. `rtk init --global --codex` afeta a configuração e o hook do seu perfil do Codex. [Instalação do RTK](https://www.rtk-ai.app/docs/getting-started/installation/) · [RTK no Codex](https://www.rtk-ai.app/docs/getting-started/supported-agents/#codex-cli)
 
 ```bash
 brew install rtk-ai/tap/rtk
@@ -156,7 +202,7 @@ wc -c "$LAB_EVIDENCE"/{inicio,meio,fim,curto}.txt
 ## 04. MCP e sandbox
 
 1. Em `lab/04`, inicie o serviço com log. Para observar a inserção inicial do pedido fictício, use o primeiro início nessa branch em um clone com banco separado.
-2. Abra o Codex em leitura na raiz. A configuração da branch já declara `codex_labs_support`. Confira `/mcp` e peça `Use search_tickets e get_ticket para consultar LAB-104. Informe o ID, a dúvida e os valores mencionados no ticket.`
+2. Revise `.codex/config.toml` e `scripts/support-mcp.mjs`. Se o Codex pedir confiança, aprove apenas o clone que você revisou. Abra uma sessão nova em leitura na raiz e confira `codex_labs_support` em `/mcp`. Peça `Use search_tickets e get_ticket para consultar LAB-104. Informe o ID, a dúvida e os valores mencionados no ticket.`
 3. Use o ID no [comando de correlação](#pedidos-de-referência). O log `order.seeded` registra ID e total quando aquele pedido é inserido. Desconto e frete estão na API e no SQLite.
 4. No terminal normal, na raiz da branch, faça a tentativa explícita no sandbox do CLI. O teste foi ensaiado em Linux. A leitura deve imprimir o nome do projeto. A escrita deve falhar e o arquivo ficar ausente.
 
