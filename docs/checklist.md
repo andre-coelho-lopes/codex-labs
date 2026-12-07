@@ -2,18 +2,18 @@
 
 ## Antes
 
-- Confirme acesso ao repositório privado, ao npm e ao Codex autenticado. Confira `node -v`, `pnpm -v`, `codex --version` e `codex login status`.
-- Na raiz do clone revisado, rode `pnpm run setup`, `pnpm test` e `pnpm dev`. Espere nove testes aprovados. Abra a `url` do `runner.ready`, finalize o Kit Clássico sem cupom e confira frete zero e total de R$ 100,00. Encerre com `Ctrl+C`.
-- Prepare três terminais para servidor, verificações locais e Codex. Confira a cota em `/status` antes das atividades com várias sessões. [Preparação do aluno](aluno.md#preparação-comum)
+- Confirme acesso ao repositório, ao npm e à sessão do Codex. Confira `node -v`, `pnpm -v`, `codex --version` e `codex login status`. Veja a cota em `/status`.
+- Na branch `laboratorios`, rode `pnpm run setup`, `pnpm test` e `pnpm dev`. Abra a URL depois de `Checkout:`. Finalize um Kit Clássico sem cupom e confira frete zero e total de R$ 100,00. Pare com `Ctrl+C`.
+- Use um terminal para servidor, outro para verificações e outro para o Codex, todos no clone de trabalho. Confira `git branch --show-current` e leia `LAB.md`. [Preparação do aluno](aluno.md#preparação-comum)
 
 ## Durante
 
 | Se acontecer | Faça |
 | --- | --- |
-| A TUI pedir confiança | Confirme a raiz do clone revisado. No 05, abra `/hooks` e confira o comando e o script da cópia antes de aprovar aquele hook. |
-| O checkout deixar de responder após `resume` | Cole o novo `runner.ready` no terminal 2. Abra a nova `url` e repasse a nova `apiUrl` ao Codex. |
-| Teste ou `curl` der `EPERM` no sandbox do agente | Execute no terminal 2. Leve ao Codex o status e a saída observados. |
-| Um teste estiver ignorado na cópia | Confira o motivo da materialização do checkpoint 01, que roda na raiz. Espere oito aprovados e um ignorado após a correção. |
-| Política, cota ou versão impedir um passo | Marque a etapa pendente e use a evidência do instrutor para a discussão. Faça as verificações locais disponíveis. |
+| Há mudanças e você precisa trocar de atividade | Confira `git status --short`. Preserve o trabalho em commit local ou abra outro clone. Para rodar em paralelo, use uma pasta por branch. |
+| O navegador ficou desconectado após reiniciar | Copie a URL da linha `Checkout:` mais recente. Os pedidos ficam em `.data/checkout.sqlite` no clone. |
+| A TUI pedir confiança | Confira o caminho do clone. No 05, revise o evento, o comando e o script em `/hooks` antes de aprovar o hook da branch. |
+| Teste ou `curl` der `EPERM` no sandbox | Faça a coleta no terminal de verificação. Leve ao Codex o status e a saída observados. |
+| Um recurso opcional ou a cota estiver indisponível | Prossiga com as verificações locais. Registre a etapa interativa que ficou pendente. |
 
-Ao encerrar, desative o hook do 05, feche as sessões de aula e pare os serviços iniciados. Guarde as evidências em `/tmp`. [Guia do instrutor](instrutor.md)
+Ao encerrar, desative o hook didático do 05, feche suas sessões e pare os serviços iniciados. Guarde as evidências em `/tmp`. [Guia do instrutor na base](https://github.com/comdado/codex-labs/blob/laboratorios/docs/instrutor.md)
