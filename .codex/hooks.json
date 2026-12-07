@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .codex/hooks/check-quantity.mjs",
+            "command": "node scripts/check-quantity.mjs",
             "timeout": 15,
             "statusMessage": "Verificando a regressão de quantidade"
           }
