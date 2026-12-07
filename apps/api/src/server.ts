@@ -5,7 +5,7 @@ import { calculateOrder, OrderError, type OrderInput } from "../../../packages/c
 import { openStore } from "./store.ts"
 import { parseOrderInput } from "./validation.ts"
 
-const checkoutAvailable = true
+const checkoutAvailable = false
 
 function sendJson(response: ServerResponse, status: number, body: unknown) {
   response.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" })
