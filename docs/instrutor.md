@@ -1,6 +1,6 @@
 # Guia do instrutor
 
-Use este guia com o [roteiro do aluno](aluno.md), o [checklist](checklist.md) e a [apresentação Engenharia com Agentes](https://docs.google.com/presentation/d/1nf5k-P-q9xaWqAPpITQBeQmw8VfdQ2t8TVl_fT9kwkY). Reserve 5 h 10 min para as atividades e 5 min para os slides de contexto, além de instalação e intervalos.
+Use este guia com o [roteiro do aluno](aluno.md), o [checklist](checklist.md) e a [apresentação Engenharia com Agentes](https://docs.google.com/presentation/d/1nf5k-P-q9xaWqAPpITQBeQmw8VfdQ2t8TVl_fT9kwkY). Reserve 5 h 40 min para as atividades e 5 min para os slides de contexto, além de instalação e intervalos.
 
 Antes da aula, na branch `laboratorios`, rode `pnpm run setup`, `pnpm test` e `pnpm dev`. Confirme na URL anunciada uma compra do Kit Clássico sem cupom com total `10000` e uma do Kit Completo com `TREINO30` com total `10000`. Reinicie na mesma pasta, abra a URL atual e consulte o mesmo pedido pelo ID. A aplicação e a API usam um endereço. Cada clone tem `.data/checkout.sqlite`. Trocar de branch na mesma pasta reutiliza os pedidos. Use clones separados para o 07, para entregas paralelas em pastas diferentes e para demonstrar um banco vazio.
 
@@ -79,11 +79,27 @@ Catálogo abre, enquanto `GET /api/health` e `POST /api/orders` devolvem `503 CH
 
 Após a parada e a autorização, restaure `checkoutAvailable = true` em `apps/api/src/server.ts`, reinicie na mesma branch e informe a URL atual. A recuperação exige health 200 e confirmação de Kit Clássico sem cupom com total `10000` e ID persistido. O limite de repetição vale para a sondagem, que não cria pedidos.
 
-## 07. A mesma funcionalidade, dois fluxos · 30 min
+## 07. A mesma funcionalidade, dois fluxos · 60 min
 
 **Apresentação** · Especificação dirigida por critérios de aceite e comparação com conversa direta, slides 17–18. [A mesma funcionalidade, dois fluxos](https://docs.google.com/presentation/d/1nf5k-P-q9xaWqAPpITQBeQmw8VfdQ2t8TVl_fT9kwkY/edit#slide=id.codex_sdd_fluxo)
 
-Use dois clones de `lab/07` e mantenha modelo, esforço, integrações e briefing iguais. Antes de editar, faça em ambos o POST com duas unidades de Kit Clássico e três de Kit Plus. Guarde o GET da compra e de um ID inexistente. Cada clone produz seu próprio ID. A evidência compara o mesmo pedido antes e depois dentro de cada clone.
+Use dois clones de `lab/07` e mantenha modelo, esforço, briefing e ferramentas auxiliares iguais. O planejamento prévio e o GitHub Spec Kit são a diferença intencional do fluxo SDD. Antes de editar, faça em ambos o POST com duas unidades de Kit Clássico e três de Kit Plus. Guarde o GET da compra e de um ID inexistente. Cada clone produz seu próprio ID. A evidência compara o mesmo pedido antes e depois dentro de cada clone.
+
+### Condução com Plan Mode e GitHub Spec Kit
+
+Antes da aula, siga a [preparação do Lab 07](https://github.com/comdado/codex-labs/blob/lab/07/LAB.HOWTO.md#preparação-antes-da-atividade): Python 3.11+, uv, Spec Kit 1.4.8 e inicialização apenas no clone SDD. Confirme as skills na sessão nova do Codex. A instalação usa a branch existente, com hooks automáticos desativados; não exige a extensão Git.
+
+| Tempo | Condução |
+| --- | --- |
+| 0–10 min | Dividir os fluxos, conferir clones, registrar o pedido anterior e apresentar o mesmo enunciado. |
+| 10–20 min | No SDD, usar `/plan` para investigar e discutir compatibilidade e prova. A outra dupla pode implementar por conversa direta. |
+| 20–35 min | Sair do Plan Mode, registrar a constituição e gerar/revisar especificação, plano e tarefas com as skills do Spec Kit. |
+| 35–50 min | Implementar a funcionalidade, conferir pendências com `converge` e executar os mesmos casos HTTP nos dois fluxos. |
+| 50–60 min | Conferir testes, comparar tempo e retrabalho e discutir rastreabilidade. |
+
+Peça ao aluno que mostre a indicação **Plan mode** durante a investigação e a saída desse modo antes de gravar os documentos. No menu **Implement this plan?**, ele deve permanecer no planejamento ou fechar o menu; ainda haverá revisão da especificação e das tarefas antes da implementação. O passo a passo e os comandos estão no `LAB.HOWTO.md`.
+
+Explique a diferença observável: `/plan` organiza decisões na conversa; `$speckit-plan` gera o plano técnico da feature. A constituição fica em `.specify/memory/constitution.md`; os documentos abaixo ficam no diretório indicado por `.specify/feature.json`. Confira `git diff` antes de implementar: alterações em instruções geradas podem existir, mas o código da aplicação deve continuar no estado inicial.
 
 ### Gabarito de spec.md
 
@@ -108,12 +124,12 @@ Depois do aceite HTTP, confira `tests/api.test.ts` e `tests/dev.test.ts`. As ass
 
 | Medida | O que anotar em cada fluxo |
 | --- | --- |
-| Tempo | Do primeiro enunciado ao primeiro aceite HTTP, incluindo a preparação da spec no fluxo SDD. |
+| Tempo | Do primeiro enunciado ao primeiro aceite HTTP, incluindo Plan Mode e revisão dos documentos no fluxo SDD. Anotar a instalação separadamente. |
 | Retrabalho | Correções ou verificações repetidas para chegar ao aceite. |
 | Cobertura | Casos comprovados, pendentes e testes pertinentes. |
 | Rastreabilidade | Ligações entre pedido, regra, alteração e evidência. |
 
-Verifique se a conversa direta partiu do mesmo enunciado e se o fluxo SDD aprovou os três documentos antes da implementação. Compare resultados observados e condições da turma, sem premiar um fluxo por antecedência. O Spec Kit é um exemplo de ferramenta para essa sequência. [Spec Kit para Codex](https://github.github.io/spec-kit/integrations/codex.html)
+Verifique se a conversa direta partiu do mesmo enunciado e se o fluxo SDD revisou o plano da conversa e os três documentos antes da implementação. O fluxo SDD usa `speckit-constitution`, `speckit-specify`, `speckit-plan`, `speckit-tasks`, `speckit-analyze`, `speckit-implement` e `speckit-converge`; use `speckit-clarify` quando houver ambiguidades. No Codex, invoque as skills com `$` como mostra o roteiro. Compare resultados observados e condições da turma, sem premiar um fluxo por antecedência. [Spec Kit para Codex](https://github.github.io/spec-kit/integrations/codex.html)
 
 ## 08. Manager e duas entregas em paralelo · 35 min
 
