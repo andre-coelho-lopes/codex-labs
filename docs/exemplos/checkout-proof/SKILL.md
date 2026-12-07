@@ -1,18 +1,18 @@
 ---
 name: checkout-proof
-description: Valide o checkout local do Codex Labs após uma mudança em preços ou frete. Use para reunir evidências de testes e pedidos de referência pela API.
+description: Confira as evidências do coletor checkout-proof do Codex Labs e produza um relatório com testes, respostas HTTP e IDs dos pedidos de referência.
 ---
 
 # Validação do checkout
 
-1. Confirme que está na cópia da execução e obtenha `apiUrl` e o diretório de evidências em `/tmp` informados pelo aluno. Use a URL da execução em curso. Se faltarem valores, solicite-os antes de iniciar as requisições.
-2. Rode `pnpm test` na cópia. Registre o status e a saída do comando no diretório de evidências.
-3. Consulte `GET /api/health`. Se o serviço estiver disponível, envie os dois pedidos abaixo com `POST /api/orders` e `Content-Type: application/json`. Cada pedido retorna 201 e os valores são em centavos.
+1. Obtenha o diretório de evidências da coleta indicada pelo aluno. Leia `checkout-proof.json` e `testes.log`. Se faltarem arquivos ou acesso, peça os conteúdos e marque a verificação como pendente.
+2. Confira `tests.exitCode` igual a `0` e a saída real da suíte em `testes.log`. Confira `health.status` igual a `200` e `health.body.status` igual a `"ok"`. Registre qualquer mensagem em `error`.
+3. Confira em `orders` o status `201` de `post`, o status `200` de `get` e a correspondência dos IDs e dos valores nos dois `body`. Use a tabela como referência, em centavos.
 
-| Corpo da requisição | Desconto | Frete | Total |
-| --- | ---: | ---: | ---: |
-| `{"items":[{"productId":"kit-classico","quantity":1}]}` | 0 | 0 | 10000 |
-| `{"items":[{"productId":"kit-completo","quantity":1}],"couponCode":"TREINO30"}` | 3000 | 1000 | 10000 |
+| Cenário em `orders` | Subtotal | Desconto | Frete | Total |
+| --- | ---: | ---: | ---: | ---: |
+| `classico-sem-cupom` | 10000 | 0 | 0 | 10000 |
+| `completo-com-cupom` | 12000 | 3000 | 1000 | 10000 |
 
-4. Para cada ID retornado, faça `GET /api/orders/` seguido do ID e confira os mesmos valores. Grave as respostas no diretório de evidências. Se a conexão local estiver bloqueada pela sessão, informe o limite e peça ao aluno as respostas reais coletadas fora da sessão.
-5. Entregue uma tabela com o nome da verificação, valor esperado, valor observado, estado e referência de evidência. Marque como pendente qualquer passo sem evidência. Peça autorização para corrigir se encontrar alguma regressão.
+4. Entregue uma tabela com verificação, valor esperado, valor observado, ID quando aplicável, estado e referência de evidência. Marque uma verificação como aprovada apenas se os arquivos sustentarem todos os valores esperados. Caso haja divergência, registre a falha e seu efeito.
+5. Trabalhe somente com os arquivos coletados. As requisições e os testes são executados pelo aluno no terminal comum.

@@ -18,14 +18,22 @@ São dez laboratórios e uma demonstração, com 5 h 10 min de prática. Cada at
 
 ## Preparação comum
 
-Use dois terminais. No primeiro, a partir da raiz do clone, crie um diretório novo de evidências para cada atividade. Rode o comando de início da atividade nesse mesmo terminal e mantenha-o aberto.
+Confira primeiro o [checklist de preparo](checklist.md). Separe três terminais para as atividades com Codex.
+
+| Terminal | Onde começa | O que executar |
+| --- | --- | --- |
+| 1. Serviço | Raiz do clone | Iniciar e retomar com `pnpm lab`. Mantenha aberto durante a atividade. |
+| 2. Verificação | Raiz do clone, depois cópia da execução | Usar `curl`, SQLite, testes e diffs. |
+| 3. Codex | Raiz da cópia, salvo quando o roteiro indicar outra pasta | Enviar prompts e usar os comandos interativos do Codex. |
+
+No terminal 1, crie um diretório novo de evidências para cada atividade. Use o comando de início da atividade nesse terminal.
 
 ```bash
 LAB_EVIDENCE=$(mktemp -d /tmp/codex-labs-XXXXXX)
 printf '%s\n' "$LAB_EVIDENCE"
 ```
 
-No segundo terminal, também na raiz do clone, cole o bloco abaixo. Use o caminho de evidências impresso e a linha JSON inteira com `"event":"runner.ready"` do primeiro terminal. A função `lab_read_startup` pode ser chamada novamente quando a execução retomar.
+Nos terminais 2 e 3, na raiz do clone, cole o bloco abaixo. Use o mesmo diretório de evidências e a linha inteira do JSON com `"event":"runner.ready"` do terminal 1. O bloco entra na cópia indicada em `directory`. Abra no navegador o valor de `url` e use `apiUrl` para as chamadas HTTP.
 
 ```bash
 export LAB_ROOT="$PWD"
@@ -67,9 +75,9 @@ JS
 lab_read_startup
 ```
 
-Execute `codex` na raiz da cópia nesse segundo terminal quando o roteiro pedir um prompt. Use uma sessão nova por atividade. Para atividades que alteram código, use `codex --sandbox workspace-write`. Para investigações de leitura, use `codex --sandbox read-only --ask-for-approval never`. Se precisar coletar resultados com a sessão aberta, repita a preparação do segundo terminal em um terceiro, com a mesma execução e a mesma pasta de evidências. Quando uma requisição local estiver bloqueada na sessão, faça a coleta no seu terminal e leve ao Codex a resposta real. Registre funcionalidades indisponíveis como pendência. [Sandbox e permissões](https://learn.chatgpt.com/docs/sandboxing)
+Abra uma sessão nova no terminal 3 por atividade. Para alteração de código, use `codex --sandbox workspace-write`. Para leitura, use `codex --sandbox read-only --ask-for-approval never`. Se o CLI pedir confiança na pasta, confira o caminho da raiz Git e revise o clone antes de escolher. O laboratório 05 também pede a revisão do hook específico. Se o sandbox do agente impedir um `curl` ou teste com `EPERM`, execute no terminal 2 e leve ao Codex o status e a saída reais. [Sandbox e permissões](https://learn.chatgpt.com/docs/sandboxing)
 
-As URLs impressas expiram quando o serviço é encerrado. Para retomar após alteração da API, copie o `runId` completo. No primeiro terminal, pressione `Ctrl+C` e cole o bloco. No segundo, execute `lab_read_startup` e cole a nova linha JSON. Use o navegador na nova `url`.
+As URLs impressas expiram quando o serviço é encerrado. Para retomar após alteração da API, copie o `runId` completo. Pressione `Ctrl+C` no terminal 1 e cole o bloco abaixo. No terminal 2, execute `lab_read_startup` com o novo JSON. Abra a nova `url` no navegador e informe a nova `apiUrl` ao Codex se a sessão já estiver aberta.
 
 ```bash
 printf 'runId da execução: '
@@ -78,6 +86,8 @@ pnpm lab resume "$LAB_RUN_ID" 2>&1 | tee "$LAB_EVIDENCE/retomada.log"
 ```
 
 O `runId` identifica a cópia e o banco. `start` sempre cria uma cópia nova. `resume` recupera a existente. Encerre os serviços com `Ctrl+C` ao terminar cada atividade e salve suas evidências em `LAB_EVIDENCE`.
+
+O `pnpm test` na raiz passa com nove testes. Na cópia sem defeito ou já corrigida, espere oito aprovados e um ignorado com o motivo `Executado a partir da base para aplicar a transformação original.`. Alguns checkpoints começam com uma falha intencional. Reproduza o caso do exercício e repita o teste depois da correção.
 
 ### Pedidos de referência
 
@@ -95,7 +105,7 @@ No terminal, `lab_order` envia o corpo de um pedido à API e mostra a resposta e
 ```bash
 printf 'ID do pedido: '
 IFS= read -r LAB_ORDER_ID
-curl -sS --max-time 5 "$LAB_API_URL/api/orders/$LAB_ORDER_ID"
+curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' "$LAB_API_URL/api/orders/$LAB_ORDER_ID"
 lab_db "$LAB_ORDER_ID"
 grep -F "$LAB_ORDER_ID" "$LAB_EVIDENCE"/*.log
 ```
@@ -133,10 +143,10 @@ pnpm lab start 02 2>&1 | tee "$LAB_EVIDENCE/servico.log"
 Em uma resposta de diagnóstico, liste as instruções de projeto já carregadas para este diretório. Indique qual regra determina o formato de um erro HTTP. Se o formato não constar das instruções carregadas, diga que falta essa informação. Trabalhe em leitura e não procure outras instruções nesta etapa.
 ```
 
-3. Compare as respostas com a orientação dos arquivos `AGENTS.md` na raiz da cópia e `apps/api/AGENTS.md`. Em uma sessão de escrita aberta em `apps/api`, peça a correção.
+3. Compare as respostas com a orientação dos arquivos `AGENTS.md` na raiz da cópia e `apps/api/AGENTS.md`. Em uma sessão de escrita aberta em `apps/api`, cole o HTTP do passo 1 com o prompt. Faça a prova HTTP posterior no terminal 2.
 
 ```text
-Restaure o contrato de erro HTTP do AGENTS.md deste diretório. Localize o ponto que monta o corpo e altere somente o necessário neste backend. Mantenha o status e a mensagem. Informe a evidência que preciso coletar por HTTP após retomar a API.
+Restaure o contrato de erro HTTP do AGENTS.md deste diretório. Use a resposta HTTP anterior que anexei. Localize o ponto que monta o corpo e altere somente o necessário neste backend. Mantenha o status e a mensagem. Após salvar, eu vou retomar a API e repetir a requisição no terminal comum.
 ```
 
 4. Retome a execução e repita a requisição, salvando em `erro-depois.txt`. Use `lab_db` antes e depois de uma nova requisição inválida para conferir se a contagem de pedidos se mantém.
@@ -195,10 +205,23 @@ codex --sandbox read-only --ask-for-approval never \
 Use search_tickets e get_ticket do MCP codex_labs_support para consultar o ticket LAB-104. Traga o identificador do pedido, os valores mencionados no relato e a dúvida descrita. Limite a ação às ferramentas de consulta. Indique o que a API, o log e o banco podem comprovar sobre esse mesmo ID.
 ```
 
-2. No campo de entrada do Codex, rode `!node -e 'require("node:fs").writeFileSync("sandbox-probe.txt", "probe\n", { flag: "wx" })'`. Registre o erro de permissão. Saia do Codex com `/exit` e confirme no terminal que `test ! -e sandbox-probe.txt` retorna zero.
-3. Use o ID retornado pelo MCP no [comando de correlação](#pedidos-de-referência). Registre `order.seeded` no log do primeiro início da execução, a resposta reservada a esse ID e os valores do SQLite.
+2. No terminal 2, na raiz da cópia, rode o teste explícito do sandbox do CLI. O bloco abaixo foi ensaiado no Linux. A leitura deve imprimir `codex-labs` e a escrita deve falhar com erro de permissão, como `EROFS`. Confirme a ausência do marcador. Se o sandbox explícito não estiver disponível no seu ambiente, registre a etapa pendente.
 
-**Entregue** o resultado da ferramenta, o mesmo ID nas quatro fontes e a tentativa de escrita com seu resultado. **Aceite** cálculo observado que esclareça o relato e escrita bloqueada no modo de leitura. As duas evidências verificam limites distintos, as operações expostas pelo servidor MCP e a permissão do comando local. [MCP no Codex CLI](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) · [Sandbox](https://learn.chatgpt.com/docs/sandboxing)
+```bash
+codex sandbox -c 'sandbox_mode="read-only"' -- node -p \
+  'JSON.parse(require("node:fs").readFileSync("package.json", "utf8")).name' \
+  | tee "$LAB_EVIDENCE/sandbox-leitura.log"
+codex sandbox -c 'sandbox_mode="read-only"' -- node -e \
+  'require("node:fs").writeFileSync("sandbox-probe.txt", "probe\n", { flag: "wx" })' \
+  > "$LAB_EVIDENCE/sandbox-escrita.log" 2>&1
+printf 'Saída da tentativa de escrita: %s\n' "$?"
+cat "$LAB_EVIDENCE/sandbox-escrita.log"
+test ! -e sandbox-probe.txt && printf 'Marcador ausente\n'
+```
+
+3. Use o ID retornado pelo MCP no [comando de correlação](#pedidos-de-referência). Compare o status e os valores da API e do SQLite. A linha `order.seeded` no log do primeiro início registra o ID e o total.
+
+**Entregue** o resultado das duas consultas MCP, o mesmo ID no ticket, na API, no log e no SQLite, e a saída do teste do sandbox. **Aceite** o cálculo que esclarece o relato e a escrita negada com marcador ausente. Confira na API e no SQLite os valores de desconto e frete. [MCP no Codex CLI](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) · [Sandbox](https://learn.chatgpt.com/docs/sandboxing)
 
 ## 05. Validação de quantidade e hook
 
@@ -225,7 +248,7 @@ node -p 'JSON.stringify({cwd:process.cwd(),stop_hook_active:false})' \
   | tee "$LAB_EVIDENCE/hook-antes.json"
 ```
 
-3. Instale somente na cópia 05. Abra uma sessão de escrita na raiz da cópia. Em `/hooks`, confira o arquivo de configuração e confirme a confiança após ler o programa referenciado. A sessão precisa reconhecer a cópia como projeto confiável para carregar a configuração local.
+3. Instale somente na cópia 05. Abra uma sessão de escrita na raiz da cópia. Se a TUI abrir a revisão no início, selecione o evento `Stop`. Você também pode abrir `/hooks`. Confirme a origem do hook na cópia e o comando após ler o programa referenciado. Aprove apenas esse hook. O Codex avisa que hooks confiáveis podem executar fora do sandbox.
 
 ```bash
 mkdir -p .codex/hooks
@@ -234,10 +257,10 @@ cp docs/exemplos/hooks/check-quantity.mjs.txt .codex/hooks/check-quantity.mjs
 codex --sandbox workspace-write
 ```
 
-4. Envie o prompt. Retome a execução após a alteração e repita os dois pedidos. Use `lab_db` antes e depois dessa verificação, depois confirme que `quantity: 2` gera um pedido válido. Valide `node --test tests/quantity.test.ts`.
+4. Cole os HTTP 201 do passo 1 junto com o prompt. Observe o `Stop` após a edição. Retome o serviço no terminal 1 com o mesmo `runId`. No terminal 2, execute `lab_read_startup` com o novo JSON `runner.ready` e repita os dois pedidos. Use `lab_db` antes e depois dos pedidos rejeitados, depois confirme que `quantity: 2` gera um pedido válido. Rode `node --test tests/quantity.test.ts` no terminal 2.
 
 ```text
-Na fronteira HTTP do checkout, aceite apenas números inteiros entre 1 e 99 em quantity. Reproduza a falha com 0 e 0.5. Preserve o código QUANTITY_INVALID e o envelope HTTP quando rejeitar. Corrija a validação e execute node --test tests/quantity.test.ts. Indique que evidência HTTP e de SQLite confirma rejeição sem persistência.
+Na fronteira HTTP do checkout, aceite apenas números inteiros entre 1 e 99 em quantity. Os pedidos com 0 e 0.5 retornaram HTTP 201 na reprodução que anexei. Preserve o código QUANTITY_INVALID e o envelope HTTP quando rejeitar. Corrija a validação. O hook Stop vai executar o teste focado e eu vou conferir HTTP e SQLite no terminal comum.
 ```
 
 5. Repita o evento sintético com `node .codex/hooks/check-quantity.mjs` e guarde `hook-depois.json`. Registre o evento observado na sessão com hook ativo e desative-o em `/hooks` ao terminar.
@@ -255,13 +278,27 @@ pnpm lab start 06 2>&1 | tee "$LAB_EVIDENCE/servico.log"
 1. No navegador, tente finalizar um Kit Clássico sem cupom uma vez e guarde a mensagem. No terminal, rode as sondagens abaixo.
 
 ```bash
-for attempt in 1 2; do
-  status=$(curl -sS --max-time 3 -o "$LAB_EVIDENCE/health-$attempt.json" \
-    -w '%{http_code}' "$LAB_API_URL/api/health")
-  printf 'Tentativa %s HTTP %s\n' "$attempt" "$status"
-  [ "$status" = 200 ] && break
-done | tee "$LAB_EVIDENCE/tentativas.txt"
+(
+  set -o pipefail
+  (
+    for lab_attempt in 1 2; do
+      if lab_status=$(curl -sS --max-time 3 -o "$LAB_EVIDENCE/health-$lab_attempt.json" \
+        -w '%{http_code}' "$LAB_API_URL/api/health"); then
+        printf 'Tentativa %s HTTP %s\n' "$lab_attempt" "$lab_status"
+        if [ "$lab_status" = 200 ]; then
+          exit 0
+        fi
+      else
+        lab_curl_rc=$?
+        printf 'Tentativa %s sem resposta HTTP completa (curl %s)\n' "$lab_attempt" "$lab_curl_rc"
+      fi
+    done
+    exit 1
+  ) 2>&1 | tee "$LAB_EVIDENCE/tentativas.txt"
+)
 ```
+
+Neste checkpoint, espere dois HTTP 503 e saída `1` do bloco. Se o registro informar que faltou resposta HTTP completa, confira o processo e a URL antes de diagnosticar a aplicação.
 
 2. Envie o prompt com a mensagem do navegador e os status observados. Finalize a rodada bloqueada mesmo que a primeira tentativa tenha sido rápida.
 
@@ -334,13 +371,33 @@ lab_order '{"items":[{"productId":"kit-completo","quantity":1}],"couponCode":"TR
 Atue como manager desta investigação e use dois subagentes independentes em paralelo. Agente da interface: siga o cupom do campo até o JSON enviado pela tela. Agente do cálculo: siga o pedido HTTP com cupom da rota até o cálculo de frete. Cada um trabalha em leitura e devolve hipótese, arquivo e trecho, evidência e teste que confirmaria a hipótese. Aguarde as duas entregas, explique como elas se conectam e proponha a ordem de integração.
 ```
 
-3. Abra uma sessão de escrita na mesma cópia e cole os dois diagnósticos. Autorize somente as duas correções sustentadas pelas evidências. Cada arquivo deve ter um responsável. Retome o serviço, repita os dois caminhos e peça a um subagente de revisão para conferir os diffs e as evidências em leitura.
+3. Antes de editar, salve os dois arquivos diagnosticados no diretório de evidências. Abra uma sessão de escrita na mesma cópia e cole os dois diagnósticos.
 
-```text
-Integre apenas as duas correções confirmadas, com um responsável por arquivo. Valide pelos mesmos caminhos, navegador e POST direto, e rode pnpm test. Delegue uma revisão independente e em leitura dos diffs e dos resultados. Peça ao revisor achados com arquivo, efeito e evidência. Entregue a síntese e indique qualquer critério ainda pendente.
+```bash
+cp apps/web/src/App.tsx "$LAB_EVIDENCE/App.antes.tsx"
+cp packages/checkout/src/order.ts "$LAB_EVIDENCE/order.antes.ts"
 ```
 
-**Entregue** os dois diagnósticos, a síntese do manager, os resultados antes e depois e o parecer de revisão. **Aceite** as duas causas apontadas com evidência própria, ambos os caminhos confirmando desconto `3000`, frete `1000` e total `10000` após as mudanças, e revisão com escopo de leitura. [Subagentes no Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+```text
+Integre apenas as duas correções confirmadas, com um responsável por arquivo. Vou retomar o serviço e trazer a prova do navegador, do POST direto e dos testes para revisar a integração.
+```
+
+4. Retome o serviço, repita os dois caminhos e rode `pnpm test` no terminal 2. Gere os diffs abaixo. O Git ignora as cópias em `.labs`. Cada `git diff --no-index` retorna `1` quando encontra a diferença e grava o patch.
+
+```bash
+git diff --no-index -- "$LAB_EVIDENCE/App.antes.tsx" apps/web/src/App.tsx \
+  > "$LAB_EVIDENCE/interface.diff"
+git diff --no-index -- "$LAB_EVIDENCE/order.antes.ts" packages/checkout/src/order.ts \
+  > "$LAB_EVIDENCE/calculo.diff"
+```
+
+5. Em uma sessão de leitura, anexe os patches e os resultados reais e peça a revisão.
+
+```text
+Delegue uma revisão independente em leitura dos dois patches anexados e dos resultados do navegador, POST direto e testes. Peça ao revisor achados com arquivo, efeito e evidência. Sintetize o parecer e indique os critérios ainda pendentes.
+```
+
+**Entregue** os dois diagnósticos, a síntese do manager, os resultados antes e depois, os dois patches e o parecer. **Aceite** as duas causas apontadas com evidência própria, ambos os caminhos confirmando desconto `3000`, frete `1000` e total `10000` após as mudanças, e revisão em leitura. [Subagentes no Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 
 ## 09. Skill de validação
 
@@ -351,24 +408,27 @@ pnpm lab start 09 2>&1 | tee "$LAB_EVIDENCE/servico.log"
 ```
 
 1. Faça `pnpm test` e valide um Kit Clássico sem cupom no navegador. Anote os passos que teria de explicar de novo em outra sessão.
-2. Leia o exemplo [`checkout-proof`](exemplos/checkout-proof/SKILL.md), instale somente na cópia 09 e abra o Codex nessa pasta.
+2. Leia o exemplo [`checkout-proof`](exemplos/checkout-proof/SKILL.md) e instale somente na cópia 09. No terminal 2, execute a primeira coleta. O coletor grava `checkout-proof.json` e `testes.log` no diretório indicado. Use um diretório novo para repetir uma coleta. Em caso de falha, confira os resultados parciais e a mensagem.
 
 ```bash
 mkdir -p .agents/skills/checkout-proof
 cp docs/exemplos/checkout-proof/SKILL.md .agents/skills/checkout-proof/SKILL.md
-mkdir -p "$LAB_EVIDENCE/prova-1" "$LAB_EVIDENCE/prova-2"
-codex --sandbox workspace-write
+node docs/exemplos/checkout-proof/collect.mjs "$LAB_API_URL" "$LAB_EVIDENCE/prova-1"
 ```
 
-3. Use `/skills` ou invoque `$checkout-proof` no prompt. Informe a `apiUrl` dessa execução e use `prova-1` para a evidência. Em outra sessão, repita com `prova-2`.
+3. Abra o Codex em leitura na raiz da cópia. Use `/skills` ou invoque `$checkout-proof`. Informe o caminho absoluto de `prova-1` se a sessão não tiver acesso à variável `LAB_EVIDENCE`.
 
 ```text
-$checkout-proof Faça a validação do checkout desta execução. Use LAB_API_URL como apiUrl e o diretório prova-1 sob LAB_EVIDENCE para os registros. Se os valores do terminal não estiverem acessíveis, peça que eu cole a URL e o caminho. Entregue a tabela de verificação com os IDs consultados e o status dos testes.
+$checkout-proof Confira checkout-proof.json e testes.log em prova-1 sob LAB_EVIDENCE. Entregue a tabela de verificação com status HTTP, valores esperados e observados, IDs e status dos testes. Trabalhe apenas com as evidências coletadas.
 ```
 
-4. Proponha e incorpore uma melhoria curta à skill para um passo que ficou ambíguo na primeira execução. Na segunda, troque `prova-1` por `prova-2` e confira esse passo.
+4. Faça uma melhoria curta no `SKILL.md` instalado para um passo que ficou ambíguo na primeira execução. No terminal 2, faça a segunda coleta. Abra uma sessão nova com a skill revisada, troque `prova-1` por `prova-2` e confira o efeito da melhoria.
 
-**Entregue** o `SKILL.md`, as tabelas das duas sessões e uma observação sobre a melhoria observada. **Aceite** os mesmos dois cenários e resultados nas duas sessões, com IDs reais de pedidos criados em cada uma e a comparação com as instruções manuais. [Criação e descoberta de skills](https://learn.chatgpt.com/docs/build-skills)
+```bash
+node docs/exemplos/checkout-proof/collect.mjs "$LAB_API_URL" "$LAB_EVIDENCE/prova-2"
+```
+
+**Entregue** o `SKILL.md`, as tabelas das duas sessões e uma observação sobre a melhoria. **Aceite** os mesmos dois cenários nas duas coletas, cada qual com POST 201, GET 200 para o mesmo ID, equivalência dos valores e teste aprovado. Os quatro IDs representam pedidos distintos. Cada sessão da skill confere as duas respostas registradas por caso. [Criação e descoberta de skills](https://learn.chatgpt.com/docs/build-skills)
 
 ## 10. Goal com pausa e retomada
 
@@ -388,11 +448,13 @@ lab_order '{"items":[{"productId":"kit-completo","quantity":1}],"couponCode":"TR
 2. Abra o Codex em modo de escrita na raiz da cópia. Cole o comando em uma só linha no campo de entrada do Codex.
 
 ```text
-/goal Restaure o fluxo do cupom TREINO30 nesta cópia do checkout. Primeiro escreva CHECKPOINT.md na cópia com id da execução, sintomas, critérios, próximo passo e pendências. Avise quando o arquivo estiver pronto e aguarde minha autorização para editar a aplicação. Depois, aceite TREINO30 na interface e na API, aplique 3000 centavos de desconto limitado ao subtotal, calcule frete sobre o líquido e rejeite códigos desconhecidos sem persistir. Prove Kit Completo com cupom em 12000 - 3000 + 1000 = 10000, preserve pedidos sem cupom e rode pnpm test, pnpm typecheck e pnpm build. Peça os resultados do navegador se a sessão não tiver acesso. Atualize CHECKPOINT.md com evidências e pendências antes de concluir. Limite alterações à cópia do exercício.
+/goal Restaure o fluxo do cupom TREINO30 nesta cópia do checkout. Primeiro escreva CHECKPOINT.md com id da execução, sintomas, critérios, próximo passo e pendências. Avise quando o arquivo estiver pronto e aguarde minha autorização para editar a aplicação. Depois, aceite TREINO30 na interface e na API, aplique 3000 centavos de desconto limitado ao subtotal, calcule frete sobre o líquido e rejeite códigos desconhecidos sem persistir. Vou trazer do terminal comum e do navegador a prova de 12000 - 3000 + 1000 = 10000, a preservação de pedidos e as saídas de pnpm test, pnpm typecheck e pnpm build. Atualize CHECKPOINT.md com essas evidências e pendências antes de concluir. Limite alterações à cópia do exercício.
 ```
 
-3. Ao receber o aviso, use `/goal pause` e confirme o estado com `/goal`. Guarde o conteúdo do checkpoint. Encerre e retome o serviço com o mesmo `runId`. Confira que `CHECKPOINT.md` e o banco permanecem no mesmo caminho e que o ID criado no passo 1 ainda existe.
-4. Na mesma sessão do Codex, use `/goal resume` e envie `Autorizo implementar na cópia atual. Releia CHECKPOINT.md e continue pelo próximo passo.` Informe a URL atual se já tiver mudado. Depois da correção, retome o serviço. Valide Kit Completo com `TREINO30` no navegador, repita o corpo do passo 1 pela API e troque o código por `INVALIDO` para comprovar a rejeição com a contagem de pedidos preservada. Anexe os resultados observados ao agente para que atualize o checkpoint.
+3. Quando o checkpoint estiver salvo, use `/goal pause`. Se um turno novo estiver em curso e a pausa estiver na fila, pressione `Esc` para interromper o turno e execute `/goal pause`. Confira `Status: paused` com `/goal` antes de parar o serviço. No terminal 2, salve uma cópia de `CHECKPOINT.md` em `LAB_EVIDENCE`.
+4. Retome o serviço com o mesmo `runId`. Carregue o novo `runner.ready` no terminal 2, compare `CHECKPOINT.md` com a cópia salva e consulte o ID criado no passo 1 pela nova `apiUrl`. Confira os mesmos caminhos de `directory` e `database`.
+5. Na mesma sessão do Codex, use `/goal resume`, confira `Status: active` com `/goal` e envie `Autorizo implementar na cópia atual. Releia CHECKPOINT.md e continue pelo próximo passo.` Cole a `apiUrl` atual. Após a correção, retome o serviço mais uma vez e atualize as URLs.
+6. Valide Kit Completo com `TREINO30` no navegador e no HTTP. Troque o código por `INVALIDO` no pedido HTTP e confira a contagem de pedidos antes e depois. Rode `pnpm test`, `pnpm typecheck` e `pnpm build` no terminal 2. Cole os status, valores, IDs e caminhos das evidências para o Codex atualizar o checkpoint e fechar a meta.
 
 **Entregue** o estado de pausa e retomada, a cópia inicial e final do checkpoint, a prova de preservação do pedido e os resultados de navegador, API, testes, tipos e build. **Aceite** objetivo pendente na pausa, retomada com o mesmo contexto e aceite dos cenários do prompt. `pnpm lab resume` recupera serviço e arquivos, enquanto `/goal resume` retoma o objetivo do Codex. [Trabalho de longa duração](https://learn.chatgpt.com/docs/long-running-work) · [Comandos do Codex CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli)
 
