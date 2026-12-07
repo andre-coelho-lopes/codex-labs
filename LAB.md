@@ -1,5 +1,17 @@
 # 03. Demonstração de contexto
 
-**15 min.** Monte os quatro prompts do dossiê usando os fragmentos em `docs/exemplos/contexto`. Em três, preserve os mesmos registros e mova a decisão para começo, meio ou fim. No quarto, mantenha somente a decisão pertinente, a instrução e a pergunta.
+**Tempo sugerido:** 15 min.
 
-Use sessões novas com o mesmo modelo. Pontue quatro campos por resposta e compare a posição, o tamanho em bytes e os acertos. Registre um empate se todos os resultados coincidirem.
+## Problema
+
+Uma decisão operacional está misturada a registros de um dossiê. É necessário avaliar se a posição da informação relevante e o volume de contexto alteram a resposta do agente, sem presumir que um contexto longo produzirá erros.
+
+## Técnica a utilizar
+
+Experimento controlado de contexto: comparação da mesma decisão no começo, no meio e no fim do dossiê, além de uma versão contendo apenas o contexto pertinente. As sessões devem ser independentes e usar o mesmo modelo.
+
+## Resultado esperado
+
+Uma comparação das quatro respostas com posição, tamanho em bytes, acertos nos quatro campos e divergências em relação à decisão de referência. Um empate é um resultado válido, e as conclusões devem se limitar às execuções observadas.
+
+O [LAB.HOWTO.md](LAB.HOWTO.md) reúne o passo a passo e os comandos de apoio.
