@@ -1,9 +1,17 @@
 # 07. A mesma funcionalidade, dois fluxos
 
-**30 min.** Use dois clones normais e independentes de `lab/07` e sessões novas com o mesmo modelo, esforço e recursos. Em ambas, crie antes da edição um pedido com duas unidades de Kit Clássico e três de Kit Plus. Guarde o ID e o corpo do GET desse pedido.
+**Tempo sugerido:** 30 min.
 
-Use este enunciado nos dois fluxos.
+## Problema
 
-> Adicione `itemCount` ao JSON de `GET /api/orders/:id` com a soma de quantidades do pedido, inclusive para pedidos criados antes da alteração. Preserve os campos existentes e a resposta 404 para ID inexistente.
+A consulta de pedido ainda não informa a quantidade total de unidades. GET /api/orders/:id deve acrescentar itemCount com a soma das quantidades, inclusive para pedidos anteriores à mudança. Os campos existentes, a criação de pedidos e a resposta 404 para ID inexistente devem ser preservados.
 
-Em um clone, implemente a partir da conversa direta. No outro, passe por `spec.md`, `plan.md` e `tasks.md` antes de implementar. Em ambos, reinicie e prove pelo HTTP que o pedido já registrado tem `itemCount: 5`, o restante do corpo coincide e o controle inexistente mantém 404. Registre tempo até o primeiro aceite, retrabalho, cenários cobertos e rastreabilidade.
+## Técnica a utilizar
+
+Comparação entre implementação por conversa direta e Spec-Driven Development (SDD), com especificação, plano e tarefas. Os dois fluxos usam o mesmo enunciado, modelo, esforço, recursos e critérios de aceite em ambientes e sessões independentes.
+
+## Resultado esperado
+
+Nos dois fluxos, um pedido anterior com quantidades 2 e 3 retorna itemCount igual a 5, preserva os demais campos e mantém o controle de ID inexistente com HTTP 404. A entrega compara tempo até o primeiro aceite, retrabalho, cobertura e rastreabilidade, incluindo os documentos de especificação, plano e tarefas do fluxo SDD, sem pressupor um vencedor.
+
+O [LAB.HOWTO.md](LAB.HOWTO.md) reúne o passo a passo e os comandos de apoio.
