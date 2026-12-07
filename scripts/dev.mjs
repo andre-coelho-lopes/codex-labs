@@ -17,6 +17,18 @@ async function serve() {
   mkdirSync(data, { recursive: true, mode: 0o700 })
   const api = createApi({
     databasePath: resolve(data, "checkout.sqlite"),
+    seedOrder: {
+      "id": "00000000-0000-4000-8000-000000000104",
+      "input": {
+        "items": [
+          {
+            "productId": "kit-completo",
+            "quantity": 1
+          }
+        ],
+        "couponCode": "TREINO30"
+      }
+    },
     log: (event) => console.log(JSON.stringify(event)),
   })
   let web

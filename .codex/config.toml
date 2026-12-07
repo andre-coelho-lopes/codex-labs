@@ -1,0 +1,4 @@
+[mcp_servers.codex_labs_support]
+command = "node"
+args = ["scripts/support-mcp.mjs"]
+enabled_tools = ["search_tickets", "get_ticket"]
