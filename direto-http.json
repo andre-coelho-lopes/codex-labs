@@ -1,0 +1,203 @@
+{
+  "initial": {
+    "post": {
+      "status": 201,
+      "body": {
+        "id": "89f69118-7074-49aa-ae81-6125375f365e",
+        "createdAt": "2026-12-08T18:20:42.978Z",
+        "items": [
+          {
+            "productId": "kit-classico",
+            "quantity": 2,
+            "name": "Kit Clássico",
+            "unitPriceCents": 10000
+          },
+          {
+            "productId": "kit-plus",
+            "quantity": 3,
+            "name": "Kit Plus",
+            "unitPriceCents": 10001
+          }
+        ],
+        "couponCode": null,
+        "subtotalCents": 50003,
+        "discountCents": 0,
+        "shippingCents": 0,
+        "totalCents": 50003
+      }
+    },
+    "get": {
+      "status": 200,
+      "body": {
+        "id": "89f69118-7074-49aa-ae81-6125375f365e",
+        "createdAt": "2026-12-08T18:20:42.978Z",
+        "subtotalCents": 50003,
+        "discountCents": 0,
+        "shippingCents": 0,
+        "totalCents": 50003,
+        "couponCode": null,
+        "items": [
+          {
+            "productId": "kit-classico",
+            "quantity": 2,
+            "name": "Kit Clássico",
+            "unitPriceCents": 10000
+          },
+          {
+            "productId": "kit-plus",
+            "quantity": 3,
+            "name": "Kit Plus",
+            "unitPriceCents": 10001
+          }
+        ]
+      }
+    },
+    "notFound": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "ORDER_NOT_FOUND",
+          "message": "Pedido não encontrado."
+        }
+      }
+    }
+  },
+  "verified": {
+    "get": {
+      "status": 200,
+      "body": {
+        "id": "89f69118-7074-49aa-ae81-6125375f365e",
+        "createdAt": "2026-12-08T18:20:42.978Z",
+        "subtotalCents": 50003,
+        "discountCents": 0,
+        "shippingCents": 0,
+        "totalCents": 50003,
+        "couponCode": null,
+        "items": [
+          {
+            "productId": "kit-classico",
+            "quantity": 2,
+            "name": "Kit Clássico",
+            "unitPriceCents": 10000
+          },
+          {
+            "productId": "kit-plus",
+            "quantity": 3,
+            "name": "Kit Plus",
+            "unitPriceCents": 10001
+          }
+        ],
+        "itemCount": 5
+      }
+    },
+    "notFound": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "ORDER_NOT_FOUND",
+          "message": "Pedido não encontrado."
+        }
+      }
+    },
+    "post": {
+      "status": 201,
+      "body": {
+        "id": "16391dd7-6318-44e4-826a-8076e4b17ca6",
+        "createdAt": "2026-12-08T18:29:50.949Z",
+        "items": [
+          {
+            "productId": "kit-classico",
+            "quantity": 1,
+            "name": "Kit Clássico",
+            "unitPriceCents": 10000
+          }
+        ],
+        "couponCode": null,
+        "subtotalCents": 10000,
+        "discountCents": 0,
+        "shippingCents": 0,
+        "totalCents": 10000
+      }
+    },
+    "newGet": {
+      "status": 200,
+      "body": {
+        "id": "16391dd7-6318-44e4-826a-8076e4b17ca6",
+        "createdAt": "2026-12-08T18:29:50.949Z",
+        "subtotalCents": 10000,
+        "discountCents": 0,
+        "shippingCents": 0,
+        "totalCents": 10000,
+        "couponCode": null,
+        "items": [
+          {
+            "productId": "kit-classico",
+            "quantity": 1,
+            "name": "Kit Clássico",
+            "unitPriceCents": 10000
+          }
+        ],
+        "itemCount": 1
+      }
+    },
+    "additionalPost": {
+      "status": 201,
+      "body": {
+        "id": "fab9643f-945e-4310-9dce-000240f2b492",
+        "createdAt": "2026-12-08T18:29:50.961Z",
+        "items": [
+          {
+            "productId": "kit-classico",
+            "quantity": 4,
+            "name": "Kit Clássico",
+            "unitPriceCents": 10000
+          }
+        ],
+        "couponCode": null,
+        "subtotalCents": 40000,
+        "discountCents": 0,
+        "shippingCents": 0,
+        "totalCents": 40000
+      }
+    },
+    "additionalGet": {
+      "status": 200,
+      "body": {
+        "id": "fab9643f-945e-4310-9dce-000240f2b492",
+        "createdAt": "2026-12-08T18:29:50.961Z",
+        "subtotalCents": 40000,
+        "discountCents": 0,
+        "shippingCents": 0,
+        "totalCents": 40000,
+        "couponCode": null,
+        "items": [
+          {
+            "productId": "kit-classico",
+            "quantity": 4,
+            "name": "Kit Clássico",
+            "unitPriceCents": 10000
+          }
+        ],
+        "itemCount": 4
+      }
+    },
+    "empty": {
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "ITEMS_REQUIRED",
+          "message": "Selecione ao menos um item."
+        }
+      }
+    },
+    "invalidCoupon": {
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "COUPON_INVALID",
+          "message": "Cupom inválido."
+        }
+      }
+    }
+  }
+}

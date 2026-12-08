@@ -1,0 +1,14 @@
+{
+  "direto": {
+    "modelo": "gpt-6.2-sol",
+    "esforco": "low",
+    "primeiro_aceite_http_segundos": 91,
+    "aceite_com_coletor_segundos": 311
+  },
+  "sdd": {
+    "modelo": "gpt-6.2-sol",
+    "esforco": "low",
+    "primeiro_aceite_http_segundos": 562,
+    "aceite_com_coletor_segundos": 564
+  }
+}

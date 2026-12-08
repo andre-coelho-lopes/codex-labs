@@ -1,0 +1,21 @@
+$ node --disable-warning=ExperimentalWarning --test tests/*.test.ts
+✔ consulta pedido anterior inserido diretamente no SQLite (45.735222ms)
+✔ consulta pedido novo com quatro unidades em uma única linha (25.838526ms)
+✔ registra pedidos concorrentes, recupera por ID e mantém os valores no SQLite (68.563751ms)
+✔ retorna o erro de pedido inexistente para um ID aceito (14.799104ms)
+✔ cria um pedido de Kit Clássico com o corpo previsto no contrato (19.341017ms)
+✔ rejeita cupom inválido e carrinho vazio sem persistir pedidos (13.355423ms)
+✔ publica checkout e API na mesma URL e preserva pedido após reinício (765.623814ms)
+✔ lista e consulta tickets fictícios pelo MCP stdio (171.473602ms)
+✔ calcula frete no limite e em cada centavo vizinho (0.757158ms)
+✔ limita o desconto ao subtotal e calcula frete após aplicar cupom (0.200758ms)
+✔ rejeita produto desconhecido (0.363843ms)
+✔ rejeita quantidade inválida antes de persistir (66.488018ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 856.046779

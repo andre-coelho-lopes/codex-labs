@@ -1,0 +1,107 @@
+diff --git a/apps/api/src/server.ts b/apps/api/src/server.ts
+index 9ac5bc5..ab223bc 100644
+--- a/apps/api/src/server.ts
++++ b/apps/api/src/server.ts
+@@ -72,8 +72,12 @@ export function createApi({ databasePath, log = () => {}, seedOrder }: Options)
+       const orderRoute = /^\/api\/orders\/([a-zA-Z0-9-]+)$/.exec(path)
+       if (method === "GET" && orderRoute) {
+         const order = store.find(orderRoute[1])
+-        if (order) sendJson(response, 200, order)
+-        else sendError(response, 404, "ORDER_NOT_FOUND", "Pedido não encontrado.")
++        if (order) {
++          const itemCount = order.items.reduce((total, item) => total + item.quantity, 0)
++          sendJson(response, 200, { ...order, itemCount })
++        } else {
++          sendError(response, 404, "ORDER_NOT_FOUND", "Pedido não encontrado.")
++        }
+         return
+       }
+       sendError(response, 404, "ROUTE_NOT_FOUND", "Rota não encontrada.")
+diff --git a/docs/exemplos/checkout-proof/collect.mjs b/docs/exemplos/checkout-proof/collect.mjs
+index be7f1c5..800c092 100644
+--- a/docs/exemplos/checkout-proof/collect.mjs
++++ b/docs/exemplos/checkout-proof/collect.mjs
+@@ -111,6 +111,7 @@ async function collect([apiUrl, destination, ...extra]) {
+       const { status, body } = order.post
+       if (status !== 201) throw new Error(`${order.name}: esperava POST HTTP 201; recebi ${status}.`)
+       if (typeof body?.id !== "string" || !body.id) throw new Error(`${order.name}: POST não retornou ID.`)
++      if (Object.hasOwn(body, "itemCount")) throw new Error(`${order.name}: o POST retornou o campo itemCount.`)
+       for (const [field, expected] of Object.entries(order.expected)) {
+         if (body[field] !== expected) {
+           throw new Error(`${order.name}: ${field} esperado ${expected}; recebido ${body[field]}.`)
+@@ -125,7 +126,10 @@ async function collect([apiUrl, destination, ...extra]) {
+       order.get = await request(apiUrl, "GET", `/api/orders/${encodeURIComponent(body.id)}`)
+       save()
+       if (order.get.status !== 200) throw new Error(`${order.name}: esperava GET HTTP 200; recebi ${order.get.status}.`)
+-      if (!isDeepStrictEqual(order.get.body, body)) throw new Error(`${order.name}: o GET diverge do pedido criado.`)
++      const itemCount = order.request.items.reduce((total, item) => total + item.quantity, 0)
++      if (!isDeepStrictEqual(order.get.body, { ...body, itemCount })) {
++        throw new Error(`${order.name}: o GET diverge do pedido criado acrescido de itemCount igual a ${itemCount}.`)
++      }
+     }
+     report.ok = true
+   } catch (error) {
+diff --git a/tests/api.test.ts b/tests/api.test.ts
+index 20b20a7..9fde88b 100644
+--- a/tests/api.test.ts
++++ b/tests/api.test.ts
+@@ -24,7 +24,11 @@ test("registra pedidos concorrentes, recupera por ID e mantém os valores no SQL
+       assert.equal(body.discountCents, 3000)
+       assert.equal(body.shippingCents, 1000)
+       assert.equal(body.totalCents, 10000)
+-      assert.deepEqual(await api.get(`/api/orders/${body.id}`), { status: 200, body })
++      assert.equal(Object.hasOwn(body, "itemCount"), false)
++      assert.deepEqual(await api.get(`/api/orders/${body.id}`), {
++        status: 200,
++        body: { ...body, itemCount: 1 },
++      })
+       assert.equal(select.get(body.id)?.total_cents, body.totalCents)
+       assert.deepEqual(JSON.parse(String(select.get(body.id)?.items_json)), body.items)
+       assert.ok(api.events.some((event) => event.event === "order.created" && event.orderId === body.id))
+@@ -34,6 +38,15 @@ test("registra pedidos concorrentes, recupera por ID e mantém os valores no SQL
+   }
+ })
+ 
++test("preserva o erro ao consultar um ID de pedido inexistente", async (context) => {
++  const api = await startApi(context)
++
++  assert.deepEqual(await api.get("/api/orders/pedido-inexistente"), {
++    status: 404,
++    body: { error: { code: "ORDER_NOT_FOUND", message: "Pedido não encontrado." } },
++  })
++})
++
+ test("rejeita cupom inválido e carrinho vazio sem persistir pedidos", async (context) => {
+   const api = await startApi(context)
+   const invalidCoupon = await api.order({ items: [{ productId: "kit-classico", quantity: 1 }], couponCode: "OUTRO" })
+diff --git a/tests/dev.test.ts b/tests/dev.test.ts
+index b886678..3df939b 100644
+--- a/tests/dev.test.ts
++++ b/tests/dev.test.ts
+@@ -62,11 +62,17 @@ test("publica checkout e API na mesma URL e preserva pedido após reinício", {
+   const created = await fetch(url + "/api/orders", {
+     method: "POST",
+     headers: { "Content-Type": "application/json" },
+-    body: JSON.stringify({ items: [{ productId: "kit-completo", quantity: 1 }], couponCode: "TREINO30" }),
++    body: JSON.stringify({
++      items: [
++        { productId: "kit-classico", quantity: 2 },
++        { productId: "kit-plus", quantity: 3 },
++      ],
++    }),
+   })
+   assert.equal(created.status, 201)
+   const order = await created.json()
+-  assert.equal(order.totalCents, 10000)
++  assert.equal(order.totalCents, 50003)
++  assert.equal(Object.hasOwn(order, "itemCount"), false)
+   await first.close()
+   await assert.rejects(fetch(url + "/api/health"))
+ 
+@@ -74,5 +80,5 @@ test("publica checkout e API na mesma URL e preserva pedido após reinício", {
+   services.push(restarted)
+   const loaded = await fetch((await restarted.url) + "/api/orders/" + order.id)
+   assert.equal(loaded.status, 200)
+-  assert.deepEqual(await loaded.json(), order)
++  assert.deepEqual(await loaded.json(), { ...order, itemCount: 5 })
+ })

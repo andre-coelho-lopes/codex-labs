@@ -1,0 +1,7 @@
+**✅ Convergente.** A implementação atende à especificação, ao plano e às 14 tarefas. Conferi 5 requisitos funcionais, 3 critérios de sucesso, 6 cenários de aceite, 5 etapas do plano e 5 princípios da constituição. Encontrei zero lacunas verificáveis. A branch `lab/07` foi preservada e o `tasks.md` permaneceu byte a byte idêntico.
+
+- **HTTP antes e depois.** Comparei o JSON completo do mesmo pedido preexistente. O GET manteve o HTTP 200 e acrescentou apenas `itemCount: 5`. Os pedidos novos retornaram totais 1 e 4. Os POSTs válidos mantiveram HTTP 201 sem `itemCount`, e os corpos do 404 e dos dois erros 400 corresponderam ao contrato. [Evidência HTTP](http-antes-depois.json)
+- **Regressão e coletor.** Na regressão vermelha, três testes de GET falharam pela ausência de `itemCount`, enquanto os três testes de compatibilidade passaram. Na validação final, o coletor registrou sucesso e a suíte passou com 12 de 12 testes. [Regressão vermelha](regressao-antes.log) · [Coletor](coletor-final/checkout-proof.json) · [Suíte final](testes.log)
+- **Typecheck e build.** Os logs externos registram a execução do `tsc` sem diagnósticos e a conclusão do build do Vite. [Typecheck](typecheck.log) · [Build](build.log)
+
+A revisão usou o código atual e as evidências da execução externa. A entrega está pronta para revisão.
