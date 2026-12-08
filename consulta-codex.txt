@@ -1,0 +1,4 @@
+- **ID do ticket** — `LAB-104`
+- **ID do pedido** — `00000000-0000-4000-8000-000000000104`
+- **Dúvida** — O cliente quer entender como foi calculado o total do pedido após aplicar o cupom `TREINO30` ao Kit Completo e ver uma cobrança de frete.
+- **Valor mencionado** — **R$ 10,00** de frete.

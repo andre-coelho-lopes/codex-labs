@@ -1,0 +1,44 @@
+{
+  "url": "http://127.0.0.1:5174",
+  "status": 200,
+  "id": "00000000-0000-4000-8000-000000000104",
+  "api": {
+    "id": "00000000-0000-4000-8000-000000000104",
+    "createdAt": "2026-12-08T17:55:59.434Z",
+    "subtotalCents": 12000,
+    "discountCents": 3000,
+    "shippingCents": 1000,
+    "totalCents": 10000,
+    "couponCode": "TREINO30",
+    "items": [
+      {
+        "productId": "kit-completo",
+        "quantity": 1,
+        "name": "Kit Completo",
+        "unitPriceCents": 12000
+      }
+    ]
+  },
+  "sqlite": {
+    "id": "00000000-0000-4000-8000-000000000104",
+    "createdAt": "2026-12-08T17:55:59.434Z",
+    "subtotalCents": 12000,
+    "discountCents": 3000,
+    "shippingCents": 1000,
+    "totalCents": 10000,
+    "couponCode": "TREINO30",
+    "items": [
+      {
+        "productId": "kit-completo",
+        "quantity": 1,
+        "name": "Kit Completo",
+        "unitPriceCents": 12000
+      }
+    ]
+  },
+  "event": {
+    "event": "order.seeded",
+    "orderId": "00000000-0000-4000-8000-000000000104",
+    "totalCents": 10000
+  }
+}

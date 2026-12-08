@@ -1,0 +1,38 @@
+{
+  "tools": [
+    "get_ticket",
+    "search_tickets"
+  ],
+  "search_tickets": {
+    "query": "LAB-104",
+    "result": [
+      {
+        "id": "LAB-104",
+        "title": "Frete no pedido com TREINO30",
+        "summary": "Cliente viu R$ 10,00 de frete ao usar TREINO30 no Kit Completo e quer entender o total do pedido.",
+        "orderId": "00000000-0000-4000-8000-000000000104",
+        "checkpoint": "04",
+        "tags": [
+          "checkout",
+          "cupom",
+          "frete"
+        ]
+      }
+    ]
+  },
+  "get_ticket": {
+    "id": "LAB-104",
+    "result": {
+      "id": "LAB-104",
+      "title": "Frete no pedido com TREINO30",
+      "summary": "Cliente viu R$ 10,00 de frete ao usar TREINO30 no Kit Completo e quer entender o total do pedido.",
+      "orderId": "00000000-0000-4000-8000-000000000104",
+      "checkpoint": "04",
+      "tags": [
+        "checkout",
+        "cupom",
+        "frete"
+      ]
+    }
+  }
+}

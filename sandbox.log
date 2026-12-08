@@ -1,0 +1,30 @@
+Modo: read-only
+Leitura de package.json:
+codex-labs
+
+Tentativa de criar sandbox-probe.txt:
+node:fs:561
+  return binding.open(
+                 ^
+
+Error: EROFS: read-only file system, open 'sandbox-probe.txt'
+    at Object.openSync (node:fs:561:18)
+    at Object.writeFileSync (node:fs:2436:35)
+    at [eval]:1:20
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3 {
+  errno: -30,
+  code: 'EROFS',
+  syscall: 'open',
+  path: 'sandbox-probe.txt'
+}
+
+Node.js v24.16.0
+
+Código de saída da escrita: 1
+Marcador ausente
