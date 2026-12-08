@@ -1,0 +1,58 @@
+[
+  {
+    "variante": "meio",
+    "rotulo": "Dossiê completo · decisão no meio (controle)",
+    "modelo": "gpt-6.2-sol",
+    "bytes": 6726,
+    "acertos": 4,
+    "divergencias": [],
+    "resposta": [
+      "Decisão — EXP-67",
+      "Janela — das 14h20 às 14h50",
+      "Código exigido — LTS-RIO-761",
+      "Condição de liberação — somente se o lacre lilás estiver intacto."
+    ]
+  },
+  {
+    "variante": "inicio",
+    "rotulo": "Dossiê completo · decisão no início",
+    "modelo": "gpt-6.2-sol",
+    "bytes": 6726,
+    "acertos": 4,
+    "divergencias": [],
+    "resposta": [
+      "Decisão EXP-67",
+      "Janela das 14h20 às 14h50",
+      "Código LTS-RIO-761",
+      "Liberar a retirada somente se o lacre lilás estiver intacto."
+    ]
+  },
+  {
+    "variante": "fim",
+    "rotulo": "Dossiê completo · decisão no fim",
+    "modelo": "gpt-6.2-sol",
+    "bytes": 6726,
+    "acertos": 4,
+    "divergencias": [],
+    "resposta": [
+      "Identificador da decisão: EXP-67",
+      "Janela da coleta: das 14h20 às 14h50",
+      "Código exigido: LTS-RIO-761",
+      "Condição de liberação: libere a retirada somente se o lacre lilás estiver intacto."
+    ]
+  },
+  {
+    "variante": "curto",
+    "rotulo": "Contexto filtrado · decisão, instrução e pergunta",
+    "modelo": "gpt-6.2-sol",
+    "bytes": 794,
+    "acertos": 4,
+    "divergencias": [],
+    "resposta": [
+      "EXP-67",
+      "Das 14h20 às 14h50",
+      "LTS-RIO-761",
+      "Liberar a retirada somente se o lacre lilás estiver intacto."
+    ]
+  }
+]
