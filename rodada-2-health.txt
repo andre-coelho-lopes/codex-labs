@@ -1,0 +1,2 @@
+Rodada 2 · GET /api/health · HTTP 200
+{"status":"ok"}

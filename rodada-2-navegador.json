@@ -1,0 +1,51 @@
+{
+  "round": "rodada-2",
+  "url": "http://127.0.0.1:5174",
+  "before": 0,
+  "postStatus": 201,
+  "getStatus": 200,
+  "ui": {
+    "id": "8afdebe3-2274-4ac8-b949-5566b2e3a1ea",
+    "values": [
+      "R$ 100,00",
+      "R$ 0,00",
+      "R$ 0,00",
+      "R$ 100,00"
+    ]
+  },
+  "api": {
+    "id": "8afdebe3-2274-4ac8-b949-5566b2e3a1ea",
+    "createdAt": "2026-12-08T18:07:40.293Z",
+    "subtotalCents": 10000,
+    "discountCents": 0,
+    "shippingCents": 0,
+    "totalCents": 10000,
+    "couponCode": null,
+    "items": [
+      {
+        "productId": "kit-classico",
+        "quantity": 1,
+        "name": "Kit Clássico",
+        "unitPriceCents": 10000
+      }
+    ]
+  },
+  "sqlite": {
+    "id": "8afdebe3-2274-4ac8-b949-5566b2e3a1ea",
+    "createdAt": "2026-12-08T18:07:40.293Z",
+    "subtotalCents": 10000,
+    "discountCents": 0,
+    "shippingCents": 0,
+    "totalCents": 10000,
+    "couponCode": null,
+    "items": [
+      {
+        "productId": "kit-classico",
+        "quantity": 1,
+        "name": "Kit Clássico",
+        "unitPriceCents": 10000
+      }
+    ]
+  },
+  "after": 1
+}

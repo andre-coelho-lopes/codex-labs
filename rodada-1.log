@@ -1,0 +1,7 @@
+{"round":"rodada-1","url":"http://127.0.0.1:5174","before":0,"status":503,"message":"Serviço de pedidos indisponível. Tente novamente.","response":{"error":{"code":"CHECKOUT_UNAVAILABLE","message":"Serviço de pedidos indisponível. Tente novamente."}},"after":0}
+Tentativa 1 HTTP 503
+{"error":{"code":"CHECKOUT_UNAVAILABLE","message":"Serviço de pedidos indisponível. Tente novamente."}}
+Tentativa 2 HTTP 503
+{"error":{"code":"CHECKOUT_UNAVAILABLE","message":"Serviço de pedidos indisponível. Tente novamente."}}
+Rodada 1 BLOQUEADA após duas verificações de saúde com HTTP 503.
+Código de saída da rodada 1: 1
