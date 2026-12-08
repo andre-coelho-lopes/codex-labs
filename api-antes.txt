@@ -1,0 +1,8 @@
+POST http://127.0.0.1:5174/api/orders · Kit Clássico · curl
+
+Quantidade 0 → HTTP 201
+{"id":"fafdb8f0-09ed-4f90-935b-d3be00967e09","createdAt":"2026-12-08T17:48:31.576Z","items":[{"productId":"kit-classico","quantity":0,"name":"Kit Clássico","unitPriceCents":10000}],"couponCode":null,"subtotalCents":0,"discountCents":0,"shippingCents":1000,"totalCents":1000}
+Quantidade 0.5 → HTTP 201
+{"id":"f64e529f-f7ea-4aae-99f5-9f1811bed267","createdAt":"2026-12-08T17:48:31.626Z","items":[{"productId":"kit-classico","quantity":0.5,"name":"Kit Clássico","unitPriceCents":10000}],"couponCode":null,"subtotalCents":5000,"discountCents":0,"shippingCents":1000,"totalCents":6000}
+
+SQLite, antes → depois das duas tentativas: 0 → 2

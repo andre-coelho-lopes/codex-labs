@@ -1,0 +1,13 @@
+POST http://127.0.0.1:5174/api/orders · Kit Clássico · curl
+
+Quantidade 0 → HTTP 400
+{"error":{"code":"QUANTITY_INVALID","message":"Informe uma quantidade inteira entre 1 e 99."}}
+Quantidade 0.5 → HTTP 400
+{"error":{"code":"QUANTITY_INVALID","message":"Informe uma quantidade inteira entre 1 e 99."}}
+
+SQLite, antes → depois das duas tentativas: 2 → 2
+
+Controle válido
+Quantidade 2 → HTTP 201
+{"id":"a7d6d75b-e47f-444b-8470-b04165bd3c85","createdAt":"2026-12-08T17:50:32.306Z","items":[{"productId":"kit-classico","quantity":2,"name":"Kit Clássico","unitPriceCents":10000}],"couponCode":null,"subtotalCents":20000,"discountCents":0,"shippingCents":0,"totalCents":20000}
+SQLite, depois do controle válido: 3

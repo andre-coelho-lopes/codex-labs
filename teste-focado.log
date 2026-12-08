@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: rejeita quantidade inválida antes de persistir
+ok 1 - rejeita quantidade inválida antes de persistir
+  ---
+  duration_ms: 60.17692
+  type: 'test'
+  ...
+# Subtest: aceita e persiste as quantidades 1, 2 e 99
+ok 2 - aceita e persiste as quantidades 1, 2 e 99
+  ---
+  duration_ms: 21.521563
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 184.402283
