@@ -1,0 +1,132 @@
+{
+  "apiUrl": "http://127.0.0.1:5174",
+  "ok": true,
+  "error": null,
+  "tests": {
+    "exitCode": 0,
+    "file": "testes.log"
+  },
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "orders": [
+    {
+      "name": "classico-sem-cupom",
+      "request": {
+        "items": [
+          {
+            "productId": "kit-classico",
+            "quantity": 1
+          }
+        ]
+      },
+      "expected": {
+        "subtotalCents": 10000,
+        "discountCents": 0,
+        "shippingCents": 0,
+        "totalCents": 10000
+      },
+      "post": {
+        "status": 201,
+        "body": {
+          "id": "688e1453-c9f4-4ce0-88c3-3cfbce5745ef",
+          "createdAt": "2026-12-08T18:52:55.312Z",
+          "items": [
+            {
+              "productId": "kit-classico",
+              "quantity": 1,
+              "name": "Kit Clássico",
+              "unitPriceCents": 10000
+            }
+          ],
+          "couponCode": null,
+          "subtotalCents": 10000,
+          "discountCents": 0,
+          "shippingCents": 0,
+          "totalCents": 10000
+        }
+      },
+      "get": {
+        "status": 200,
+        "body": {
+          "id": "688e1453-c9f4-4ce0-88c3-3cfbce5745ef",
+          "createdAt": "2026-12-08T18:52:55.312Z",
+          "subtotalCents": 10000,
+          "discountCents": 0,
+          "shippingCents": 0,
+          "totalCents": 10000,
+          "couponCode": null,
+          "items": [
+            {
+              "productId": "kit-classico",
+              "quantity": 1,
+              "name": "Kit Clássico",
+              "unitPriceCents": 10000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "completo-com-cupom",
+      "request": {
+        "items": [
+          {
+            "productId": "kit-completo",
+            "quantity": 1
+          }
+        ],
+        "couponCode": "TREINO30"
+      },
+      "expected": {
+        "subtotalCents": 12000,
+        "discountCents": 3000,
+        "shippingCents": 1000,
+        "totalCents": 10000
+      },
+      "post": {
+        "status": 201,
+        "body": {
+          "id": "76b10eb7-fa65-4bed-bc75-47cc284493f3",
+          "createdAt": "2026-12-08T18:52:55.322Z",
+          "items": [
+            {
+              "productId": "kit-completo",
+              "quantity": 1,
+              "name": "Kit Completo",
+              "unitPriceCents": 12000
+            }
+          ],
+          "couponCode": "TREINO30",
+          "subtotalCents": 12000,
+          "discountCents": 3000,
+          "shippingCents": 1000,
+          "totalCents": 10000
+        }
+      },
+      "get": {
+        "status": 200,
+        "body": {
+          "id": "76b10eb7-fa65-4bed-bc75-47cc284493f3",
+          "createdAt": "2026-12-08T18:52:55.322Z",
+          "subtotalCents": 12000,
+          "discountCents": 3000,
+          "shippingCents": 1000,
+          "totalCents": 10000,
+          "couponCode": "TREINO30",
+          "items": [
+            {
+              "productId": "kit-completo",
+              "quantity": 1,
+              "name": "Kit Completo",
+              "unitPriceCents": 12000
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

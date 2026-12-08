@@ -1,0 +1,73 @@
+{
+  "checks": [
+    {
+      "name": "prova-1",
+      "ok": true,
+      "error": null,
+      "tests": 0,
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "orders": [
+        {
+          "name": "classico-sem-cupom",
+          "id": "fd154820-0c6e-4b4b-9009-df45f3f86f0e",
+          "subtotalCents": 10000,
+          "discountCents": 0,
+          "shippingCents": 0,
+          "totalCents": 10000,
+          "postStatus": 201,
+          "getStatus": 200
+        },
+        {
+          "name": "completo-com-cupom",
+          "id": "6129883a-6cbf-4cbc-8cd1-b10a2d0291f3",
+          "subtotalCents": 12000,
+          "discountCents": 3000,
+          "shippingCents": 1000,
+          "totalCents": 10000,
+          "postStatus": 201,
+          "getStatus": 200
+        }
+      ]
+    },
+    {
+      "name": "prova-2",
+      "ok": true,
+      "error": null,
+      "tests": 0,
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "orders": [
+        {
+          "name": "classico-sem-cupom",
+          "id": "688e1453-c9f4-4ce0-88c3-3cfbce5745ef",
+          "subtotalCents": 10000,
+          "discountCents": 0,
+          "shippingCents": 0,
+          "totalCents": 10000,
+          "postStatus": 201,
+          "getStatus": 200
+        },
+        {
+          "name": "completo-com-cupom",
+          "id": "76b10eb7-fa65-4bed-bc75-47cc284493f3",
+          "subtotalCents": 12000,
+          "discountCents": 3000,
+          "shippingCents": 1000,
+          "totalCents": 10000,
+          "postStatus": 201,
+          "getStatus": 200
+        }
+      ]
+    }
+  ],
+  "distinctIds": 4
+}
