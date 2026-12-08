@@ -1,0 +1,51 @@
+{
+  "round": "amostra-manual",
+  "url": "http://127.0.0.1:5174",
+  "before": 0,
+  "postStatus": 201,
+  "getStatus": 200,
+  "ui": {
+    "id": "793bc804-985a-4c61-938b-785ec755d5e8",
+    "values": [
+      "R$ 100,00",
+      "R$ 0,00",
+      "R$ 0,00",
+      "R$ 100,00"
+    ]
+  },
+  "api": {
+    "id": "793bc804-985a-4c61-938b-785ec755d5e8",
+    "createdAt": "2026-12-08T18:50:48.876Z",
+    "subtotalCents": 10000,
+    "discountCents": 0,
+    "shippingCents": 0,
+    "totalCents": 10000,
+    "couponCode": null,
+    "items": [
+      {
+        "productId": "kit-classico",
+        "quantity": 1,
+        "name": "Kit Clássico",
+        "unitPriceCents": 10000
+      }
+    ]
+  },
+  "sqlite": {
+    "id": "793bc804-985a-4c61-938b-785ec755d5e8",
+    "createdAt": "2026-12-08T18:50:48.876Z",
+    "subtotalCents": 10000,
+    "discountCents": 0,
+    "shippingCents": 0,
+    "totalCents": 10000,
+    "couponCode": null,
+    "items": [
+      {
+        "productId": "kit-classico",
+        "quantity": 1,
+        "name": "Kit Clássico",
+        "unitPriceCents": 10000
+      }
+    ]
+  },
+  "after": 1
+}
