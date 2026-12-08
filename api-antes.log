@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: lista um histórico vazio no envelope de pedidos
+not ok 1 - lista um histórico vazio no envelope de pedidos
+  ---
+  duration_ms: 39.480704
+  type: 'test'
+  location: '/tmp/codex-lab08-sG7psm/checkout/tests/order-history.test.ts:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        body: {
+    +     error: {
+    +       code: 'ROUTE_NOT_FOUND',
+    +       message: 'Rota não encontrada.'
+    +     }
+    -     orders: []
+        },
+    +   status: 404
+    -   status: 200
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    status: 200
+    body:
+      orders:
+  actual:
+    status: 404
+    body:
+      error:
+        code: 'ROUTE_NOT_FOUND'
+        message: 'Rota não encontrada.'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/codex-lab08-sG7psm/checkout/tests/order-history.test.ts:10:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: limita o histórico aos cinco pedidos mais recentes e preserva a consulta individual
+not ok 2 - limita o histórico aos cinco pedidos mais recentes e preserva a consulta individual
+  ---
+  duration_ms: 44.539141
+  type: 'test'
+  location: '/tmp/codex-lab08-sG7psm/checkout/tests/order-history.test.ts:13:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        body: {
+    +     error: {
+    +       code: 'ROUTE_NOT_FOUND',
+    +       message: 'Rota não encontrada.'
+    +     }
+    -     orders: [
+    -       {
+    -         couponCode: null,
+    -         createdAt: '2000-01-01T13:00:00.000Z',
+    -         discountCents: 0,
+    -         id: '89fcc2a3-84d9-4fb5-9699-c52ae5ccb642',
+    -         items: [
+    -           {
+    -             name: 'Kit Clássico',
+    -             productId: 'kit-classico',
+    -             quantity: 4,
+    -             unitPriceCents: 10000
+    -           }
+    -         ],
+    -         shippingCents: 0,
+    -         subtotalCents: 40000,
+    -         totalCents: 40000
+    -       },
+    -       {
+    -         couponCode: null,
+    -         createdAt: '2000-01-01T13:00:00.000Z',
+    -         discountCents: 0,
+    -         id: 'dbc2118a-f953-4884-81f4-440df80e9cf7',
+    -         items: [
+    -           {
+    -             name: 'Kit Clássico',
+    -             productId: 'kit-classico',
+    -             quantity: 2,
+    -             unitPriceCents: 10000
+    -           }
+    -         ],
+    -         shippingCents: 0,
+    -         subtotalCents: 20000,
+    -         totalCents: 20000
+    -       },
+    -       {
+    -         couponCode: null,
+    -         createdAt: '2000-01-01T12:00:00.000Z',
+    -         discountCents: 0,
+    -         id: '2693f184-0c0f-45d5-9ae0-0f0f3658bd6d',
+    -         items: [
+    -           {
+    -             name: 'Kit Clássico',
+    -             productId: 'kit-classico',
+    -             quantity: 6,
+    -             unitPriceCents: 10000
+    -           }
+    -         ],
+    -         shippingCents: 0,
+    -         subtotalCents: 60000,
+    -         totalCents: 60000
+    -       },
+    -       {
+    -         couponCode: null,
+    -         createdAt: '2000-01-01T12:00:00.000Z',
+    -         discountCents: 0,
+    -         id: '7651a9ce-1259-4347-b957-e04f45560b0f',
+    -         items: [
+    -           {
+    -             name: 'Kit Clássico',
+    -             productId: 'kit-classico',
+    -             quantity: 3,
+    -             unitPriceCents: 10000
+    -           }
+    -         ],
+    -         shippingCents: 0,
+    -         subtotalCents: 30000,
+    -         totalCents: 30000
+    -       },
+    -       {
+    -         couponCode: null,
+    -         createdAt: '2000-01-01T11:00:00.000Z',
+    -         discountCents: 0,
+    -         id: 'f7fa1d6d-b736-4ecd-a1c6-33c52e64d079',
+    -         items: [
+    -           {
+    -             name: 'Kit Clássico',
+    -             productId: 'kit-classico',
+    -             quantity: 5,
+    -             unitPriceCents: 10000
+    -           }
+    -         ],
+    -         shippingCents: 0,
+    -         subtotalCents: 50000,
+    -         totalCents: 50000
+    -       }
+    -     ]
+        },
+    +   status: 404
+    -   status: 200
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    status: 200
+    body:
+      orders:
+        0:
+          id: '89fcc2a3-84d9-4fb5-9699-c52ae5ccb642'
+          createdAt: '2000-01-01T13:00:00.000Z'
+          items:
+            0:
+              productId: 'kit-classico'
+              quantity: 4
+              name: 'Kit Clássico'
+              unitPriceCents: 10000
+          couponCode: ~
+          subtotalCents: 40000
+          discountCents: 0
+          shippingCents: 0
+          totalCents: 40000
+        1:
+          id: 'dbc2118a-f953-4884-81f4-440df80e9cf7'
+          createdAt: '2000-01-01T13:00:00.000Z'
+          items:
+            0:
+              productId: 'kit-classico'
+              quantity: 2
+              name: 'Kit Clássico'
+              unitPriceCents: 10000
+          couponCode: ~
+          subtotalCents: 20000
+          discountCents: 0
+          shippingCents: 0
+          totalCents: 20000
+        2:
+          id: '2693f184-0c0f-45d5-9ae0-0f0f3658bd6d'
+          createdAt: '2000-01-01T12:00:00.000Z'
+          items:
+            0:
+              productId: 'kit-classico'
+              quantity: 6
+              name: 'Kit Clássico'
+              unitPriceCents: 10000
+          couponCode: ~
+          subtotalCents: 60000
+          discountCents: 0
+          shippingCents: 0
+          totalCents: 60000
+        3:
+          id: '7651a9ce-1259-4347-b957-e04f45560b0f'
+          createdAt: '2000-01-01T12:00:00.000Z'
+          items:
+            0:
+              productId: 'kit-classico'
+              quantity: 3
+              name: 'Kit Clássico'
+              unitPriceCents: 10000
+          couponCode: ~
+          subtotalCents: 30000
+          discountCents: 0
+          shippingCents: 0
+          totalCents: 30000
+        4:
+          id: 'f7fa1d6d-b736-4ecd-a1c6-33c52e64d079'
+          createdAt: '2000-01-01T11:00:00.000Z'
+          items:
+            0:
+              productId: 'kit-classico'
+              quantity: 5
+              name: 'Kit Clássico'
+              unitPriceCents: 10000
+          couponCode: ~
+          subtotalCents: 50000
+          discountCents: 0
+          shippingCents: 0
+          totalCents: 50000
+  actual:
+    status: 404
+    body:
+      error:
+        code: 'ROUTE_NOT_FOUND'
+        message: 'Rota não encontrada.'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/codex-lab08-sG7psm/checkout/tests/order-history.test.ts:42:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 185.249861

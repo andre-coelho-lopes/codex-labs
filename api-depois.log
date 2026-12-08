@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: lista um histórico vazio no envelope de pedidos
+ok 1 - lista um histórico vazio no envelope de pedidos
+  ---
+  duration_ms: 38.699441
+  type: 'test'
+  ...
+# Subtest: limita o histórico aos cinco pedidos mais recentes e preserva a consulta individual
+ok 2 - limita o histórico aos cinco pedidos mais recentes e preserva a consulta individual
+  ---
+  duration_ms: 51.878421
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 186.74699

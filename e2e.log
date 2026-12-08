@@ -1,0 +1,6 @@
+Histórico inicial vazio com HTTP 200.
+A busca em maiúsculas encontrou apenas o Kit Clássico e permitiu adicioná-lo.
+O estado sem resultados manteve uma unidade do Kit Clássico no carrinho.
+Limpar a busca restaurou o catálogo completo e preservou o carrinho.
+O pedido b1531968-13bf-4e0d-839f-5bd17a6cb92e, criado no navegador, apareceu no histórico e na consulta por ID.
+O histórico retornou os cinco pedidos mais novos em ordem inversa à criação. O primeiro manteve a consulta individual.

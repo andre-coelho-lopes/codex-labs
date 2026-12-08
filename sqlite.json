@@ -1,0 +1,35 @@
+{
+  "browserOrderId": "b1531968-13bf-4e0d-839f-5bd17a6cb92e",
+  "ordersInCreationOrder": [
+    {
+      "id": "b1531968-13bf-4e0d-839f-5bd17a6cb92e",
+      "createdAt": "2026-12-08T18:40:04.460Z",
+      "totalCents": 10000
+    },
+    {
+      "id": "c3d40617-254a-4a06-aaab-0ed3792bdbb7",
+      "createdAt": "2026-12-08T18:40:04.648Z",
+      "totalCents": 20000
+    },
+    {
+      "id": "d0dad1ae-ac6d-4125-8b4f-49eba0374647",
+      "createdAt": "2026-12-08T18:40:04.654Z",
+      "totalCents": 30000
+    },
+    {
+      "id": "690c3001-ce50-4afc-87cb-27b20baea5a4",
+      "createdAt": "2026-12-08T18:40:04.658Z",
+      "totalCents": 40000
+    },
+    {
+      "id": "b023ff86-2791-48bf-8733-6b1485e33887",
+      "createdAt": "2026-12-08T18:40:04.661Z",
+      "totalCents": 50000
+    },
+    {
+      "id": "44bc56a3-2bd1-41af-b582-9eb0f6a5c95a",
+      "createdAt": "2026-12-08T18:40:04.664Z",
+      "totalCents": 60000
+    }
+  ]
+}
